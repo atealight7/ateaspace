@@ -449,7 +449,7 @@ main>.lead{max-width:664px;margin-left:-10px!important;margin-right:-10px!import
 <p class="final">Тобі не потрібно чекати, поки він повернеться, вибачиться, зрозуміє, кого втратив, або нарешті дасть відповіді на всі твої запитання. <strong>Ти можеш почати повертатись до себе вже зараз.</strong> Незалежно від того, що він робить, думає чи відчуває. І незалежно від того, чи з’явиться він ще колись у твоєму житті.</p>
 <div class="closing"><div class="orn" aria-hidden="true"><i></i><span class="im im-lotus orn-l" aria-hidden="true"></span><i></i></div><h2>Поверни себе собі 🫶</h2></div>
 <p class="sign">З любов’ю, Atea (Марина Пилипенко).</p>
-<p class="sign"><a href="https://t.me/atealight" target="_blank" rel="noopener">Якщо відчуваєш, що тобі потрібна підтримка</a></p>
+<p class="sign"><a href="https://t.me/ateaspace" target="_blank" rel="noopener">Якщо відчуваєш, що тобі потрібна підтримка</a></p>
 <footer class="bleed"><span class="im im-wreath ft-wr" aria-hidden="true"></span><span class="im im-wreath ft-wr2" aria-hidden="true"></span><div class="wrap"><span class="im im-logo ft-logo" role="img" aria-label="Atea Space"></span><p class="ft-love">З любов’ю, Atea</p><a class="ig-btn" href="https://www.instagram.com/atea_space/" target="_blank" rel="noopener" aria-label="Instagram @atea_space"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><p class="ft-name">Марина Пилипенко</p><p class="copy"><a href="/privacy" style="color:inherit">Політика конфіденційності</a> · <a href="/offer" style="color:inherit">Публічна оферта</a><br>© 2026 Atea Space. Усі права захищено.<br>Матеріали гайду призначені для особистого використання. Копіювання та поширення без згоди автора заборонені.</p></div></footer>
 </main>
 <a class="fab-sos" href="#sos" aria-label="SOS: коли дуже хочеться написати">SOS</a>
@@ -500,7 +500,7 @@ window.ateaTrack=ev;
 var cc=document.querySelector('.cc'),c=get();
 if(c==='yes')load();else if(c!=='no'&&cc)cc.hidden=false;
 if(cc){cc.querySelector('.cc-yes').onclick=function(){set('yes');cc.hidden=true;load()};cc.querySelector('.cc-no').onclick=function(){set('no');cc.hidden=true}}
-[].forEach.call(document.querySelectorAll('a[href*="t.me/atealight?text"]'),function(a){a.addEventListener('click',function(){ev('generate_lead',{method:'telegram',position:a.closest('.book-mini')?'after_offer':'after_sessions'},'Lead',true)})});
+[].forEach.call(document.querySelectorAll('a[href*="t.me/ateaspace?text"]'),function(a){a.addEventListener('click',function(){ev('generate_lead',{method:'telegram',position:a.closest('.book-mini')?'after_offer':'after_sessions'},'Lead',true)})});
 [].forEach.call(document.querySelectorAll('a[href="#sos"]'),function(a){a.addEventListener('click',function(){ev('sos_open',{},'SOSOpen')})});
 [].forEach.call(document.querySelectorAll('.done'),function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')==='true')ev('practice_done',{practice:b.getAttribute('data-key')},'PracticeDone')})});
 [].forEach.call(document.querySelectorAll('a[href*="instagram.com"]'),function(a){a.addEventListener('click',function(){ev('instagram_click',{},'InstagramClick')})});
