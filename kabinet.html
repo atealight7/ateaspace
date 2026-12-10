@@ -250,6 +250,8 @@ async function put(path,obj){sync('Зберігаю…');try{await api({a:'put',
 
 /* ---- вхід ---- */
 const params=new URLSearchParams(location.search);const CID=params.get('c');
+const MK='a981431cd3653591c870851a115aa555a5e11d3156989003b891fbb478faaa8a';
+const isM=async()=>{const m=params.get('m');if(!m)return false;const d=await crypto.subtle.digest('SHA-256',te.encode(m));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')===MK};
 let mode='';
 function lockUI(h,text,btn,two){$('lockH').innerHTML=h;$('lockText').textContent=text;$('lockBtn').textContent=btn;$('code2').hidden=!two;$('lockForm').hidden=false;$('code').value='';$('code2').value=''}
 async function start(){
@@ -258,13 +260,13 @@ async function start(){
   if(CID){
    const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dkRaw=saved.dk;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
    mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій пароль, щоб відкрити сторінку.','Увійти');
-  }else{
+  }else if(ls.get('atea-admin')||await isM()){
    $('lockK').textContent='ATEA · кабінет';
    const info=await api({a:'info'});S.asalt=info.asalt;
    const saved=ls.get('atea-admin');if(saved&&info.init){S.admin=saved;return showList()}
    if(!info.init){mode='init';lockUI('Твій <em>кабінет</em>','Придумай свій пароль (від 8 символів). Ним відкриваються сторінки всіх клієнток. Збережи його надійно: без нього записи не відновити.','Створити',true)}
    else{mode='admin';lockUI('Твій <em>кабінет</em>','Введи свій пароль.','Увійти')}
-  }
+  }else{$('lockH').innerHTML='Тут <em>особистий</em> простір';$('lockText').textContent='Цю сторінку відкривають тільки за особистим посиланням від ATEA.'}
  }catch(e){$('lockText').textContent='Не вдалося відкрити. Перевір інтернет і онови сторінку.'}
 }
 $('lockForm').addEventListener('submit',async e=>{
