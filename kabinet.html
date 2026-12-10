@@ -91,7 +91,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
  <h1 id="lockH">Тут тільки <em>твоє</em></h1>
  <p id="lockText">Відкриваю…</p>
  <form id="lockForm" hidden>
-  <input id="code" type="password" autocomplete="off" aria-label="Код" placeholder="твій код">
+  <input id="code" type="password" autocomplete="off" aria-label="Пароль" placeholder="пароль">
   <input id="code2" type="password" autocomplete="off" aria-label="Повтори" placeholder="повтори" hidden>
   <label class="rem"><input type="checkbox" id="remember"> Запам'ятати на цьому телефоні</label>
   <button class="btn" id="lockBtn" type="submit">Увійти</button>
@@ -104,8 +104,8 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
  <div id="clients"></div>
  <div class="soft"><h3>Нова клієнтка</h3>
   <label for="nName">Ім'я</label><input id="nName">
-  <label for="nCode">Код для неї (від 6 символів)</label><input id="nCode" autocomplete="off">
-  <div class="note">Скажи їй цей код особисто. Ти завжди зможеш його змінити.</div>
+  <label for="nCode">Пароль для неї (від 6 символів)</label><input id="nCode" autocomplete="off">
+  <div class="note">Скажи їй цей пароль особисто. Вона зможе змінити його на свій.</div>
   <button class="btn" id="nAdd" type="button">Створити сторінку</button>
  </div>
 </div>
@@ -144,17 +144,18 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
   <div class="soft start" id="req"></div>
   <h2>Наші <em>зустрічі</em></h2>
   <div class="tl" id="sList"></div>
+  <div class="note" id="firstT" style="margin:6px 0 0 8px"></div>
   <div id="finalBox" hidden>
    <h2>Наш <em>підсумок</em></h2>
    <div class="soft"><div id="finalQ"></div><button class="btn" id="finalSave" type="button">Зберегти ✓</button></div>
   </div>
  </div>
  <div data-p="me" hidden>
-  <div class="card lnk"><div class="k">Посилання для неї (надішли разом із кодом)</div><input id="link" readonly style="margin-top:8px;font-size:14px"><button class="btn lt" id="copyLink" type="button">Копіювати посилання</button></div>
+  <div class="card lnk"><div class="k">Посилання для неї (надішли разом із паролем)</div><input id="link" readonly style="margin-top:8px;font-size:14px"><button class="btn lt" id="copyLink" type="button">Копіювати посилання</button></div>
   <h2>Зворотний <em>зв'язок</em></h2>
   <div class="stat" id="stats"></div>
   <div class="card"><div class="k">Самопочуття, останні записи</div><div class="strip" id="strip"></div><div class="note" id="stripT"></div></div>
-  <div id="finalAns"></div>
+  <h2>Її <em>записи</em></h2><div id="meNotes"></div><div id="finalAns"></div>
   <button class="btn lt" id="copyAll" type="button">Копіювати все для підсумку</button>
   <div class="note">Встав скопійоване Claude, щоб отримати підсумок роботи.</div>
   <div class="own">
@@ -171,18 +172,19 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
    <label for="sDate">Дата</label><input id="sDate" type="date">
    <label for="sSum">Коротка вижимка</label><textarea id="sSum" placeholder="Встав вижимку, яку Claude зробить із запису сесії"></textarea>
    <button class="btn" id="addS" type="button">Додати сесію</button>
-   <h2>Змінити <em>код</em></h2>
-   <input id="newCode" autocomplete="off" placeholder="новий код, від 6 символів">
-   <button class="btn lt" id="chCode" type="button">Змінити код клієнтки</button>
+   <div id="meSess"></div>
+   <h2>Змінити <em>пароль</em></h2>
+   <input id="newCode" autocomplete="off" placeholder="новий пароль, від 6 символів">
+   <button class="btn lt" id="chCode" type="button">Змінити пароль клієнтки</button>
   </div>
  </div>
  <div id="myCode" hidden style="margin-top:30px;text-align:center">
-  <button class="del" id="mcOpen" type="button" style="font-size:13px">Змінити мій код</button>
-  <div class="soft" id="mcBox" hidden style="text-align:left"><h3>Мій <em>код</em></h3>
-   <input id="mc1" type="password" autocomplete="new-password" placeholder="новий код, від 6 символів" style="margin-top:10px">
+  <button class="del" id="mcOpen" type="button" style="font-size:13px">Змінити мій пароль</button>
+  <div class="soft" id="mcBox" hidden style="text-align:left"><h3>Мій <em>пароль</em></h3>
+   <input id="mc1" type="password" autocomplete="new-password" placeholder="новий пароль, від 6 символів" style="margin-top:10px">
    <input id="mc2" type="password" autocomplete="new-password" placeholder="повтори" style="margin-top:8px">
-   <button class="btn" id="mcSave" type="button">Зберегти код</button>
-   <div class="note">Запам'ятай його: старий код більше не відкриє сторінку.</div>
+   <button class="btn" id="mcSave" type="button">Зберегти пароль</button>
+   <div class="note">Запам'ятай його: старий пароль більше не відкриє сторінку.</div>
   </div>
  </div>
  <div class="foot">Поверни себе собі<br><span class="k">З любов'ю, ATEA</span></div>
@@ -238,7 +240,7 @@ async function start(){
  try{
   if(CID){
    const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dkRaw=saved.dk;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
-   mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій код, щоб відкрити сторінку.','Увійти');
+   mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій пароль, щоб відкрити сторінку.','Увійти');
   }else{
    $('lockK').textContent='ATEA · кабінет';
    const info=await api({a:'info'});S.asalt=info.asalt;
@@ -256,7 +258,7 @@ $('lockForm').addEventListener('submit',async e=>{
   if(mode==='client'){
    const{docs}=await api({a:'get',c:CID});if(!docs.meta){m.textContent='Сторінку не знайдено. Перевір посилання';return}
    const k=await derive(code,docs.meta.salt);const dk=await unwrap(docs.meta.wrapC,k.raw);
-   if(!dk){m.textContent='Код не підходить. Спробуй ще раз';return}
+   if(!dk){m.textContent='Пароль не підходить. Спробуй ще раз';return}
    S.c=CID;S.dkRaw=dk;S.dk=await aes(dk);S.ct=k.tok;if($('remember').checked)ls.set('atea-c-'+CID,{dk,ct:k.tok});
    openClient(docs);
   }else{
@@ -286,7 +288,7 @@ async function showList(loaded){
 }
 $('clients').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const x=S.list.find(y=>y.c===b.dataset.c);S.c=x.c;S.dk=await aes(x.dk);openClient()};
 $('nAdd').onclick=async()=>{
- const name=$('nName').value.trim(),code=$('nCode').value.trim();if(!name){toast('Впиши ім\'я');return}if(code.length<6){toast('Код щонайменше 6 символів');return}
+ const name=$('nName').value.trim(),code=$('nCode').value.trim();if(!name){toast('Впиши ім\'я');return}if(code.length<6){toast('Пароль щонайменше 6 символів');return}
  $('nAdd').disabled=true;
  try{const c=rid(16),salt=rid(16),k=await derive(code,salt);const dkB=crypto.getRandomValues(new Uint8Array(32));
   const meta={salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:await encB(dkB,await aes(S.admin.raw))};
@@ -338,6 +340,7 @@ function render(){
  $('moods').innerHTML=MOODS.map((m,i)=>'<button class="chip" data-m="'+(i+1)+'" aria-pressed="'+(S.mood===i+1)+'">'+m[0]+'</button>').join('');
  $('jList').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(S.admin?'':'<button class="del" data-del="'+esc(n.id)+'">видалити</button>')+'</div>').join(''):'<div class="empty">Твій перший запис з\'явиться тут. Можна одним словом 🤍</div>';
  $('req').textContent=P.request||'Тут буде те, з чим ти прийшла на першу зустріч.';
+ $('firstT').textContent=P.first?'Ми почали '+fD(P.first,{day:'numeric',month:'long',year:'numeric'})+' 🤍':'';
  $('sList').innerHTML=S.sess.length?S.sess.map(s=>'<div class="card"><div class="k">'+esc(fD(s.date,{day:'numeric',month:'long',year:'numeric'}))+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(s.summary)+'</p>'+(S.admin?'<button class="del" data-ds="'+esc(s.id)+'">видалити</button>':'')+'</div>').join(''):'<div class="empty">Після кожної зустрічі тут буде коротко, про що ми говорили</div>';
  const fq=(P.finalQ||'').split('\n').map(x=>x.trim()).filter(Boolean);$('finalBox').hidden=!(P.finalOpen&&fq.length);
  if(!$('finalBox').hidden&&!document.activeElement?.closest?.('#finalQ'))$('finalQ').innerHTML=fq.map((q,i)=>'<label for="fq'+i+'" style="text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;color:var(--esp)">'+esc(q)+'</label><textarea id="fq'+i+'">'+esc((S.final.answers||[])[i]||'')+'</textarea>').join('');
@@ -351,6 +354,8 @@ function renderMe(fq){
  $('stats').innerHTML='<div><b>'+dn+'</b><span>днів практик</span></div><div><b>'+S.notes.length+'</b><span>записів</span></div><div><b>'+(last===null?'–':last===0?'сьогодні':last+' дн')+'</b><span>останній запис</span></div>';
  const ms=S.notes.filter(n=>MOODS[n.mood-1]).slice(0,20).reverse();
  $('strip').innerHTML=ms.map(n=>'<i style="height:'+(n.mood*20)+'%;background:'+MOODS[n.mood-1][1]+'"></i>').join('');
+ $('meNotes').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+'</div>').join(''):'<div class="empty">Вона ще нічого не написала</div>';
+ $('meSess').innerHTML=S.sess.map(s=>'<div class="card"><div class="k">'+esc(fD(s.date,{day:'numeric',month:'long',year:'numeric'}))+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(s.summary)+'</p><button class="del" data-ds="'+esc(s.id)+'">видалити сесію</button></div>').join('');
  $('stripT').textContent=ms.length?'Зліва давніші, справа нові. Вище = легше.':'Записів із самопочуттям ще немає';
  $('finalAns').innerHTML=(S.final.answers||[]).some(Boolean)?'<div class="card"><div class="k">Підсумок від клієнтки</div>'+fq.map((q,i)=>'<p><b>'+esc(q)+'</b><br>'+esc((S.final.answers||[])[i]||'—')+'</p>').join('')+'</div>':'';
 }
@@ -359,7 +364,7 @@ function drawPr(){$('fPr').innerHTML=S.edit.map((p,i)=>'<div class="card"><input
 
 /* ---- дії ---- */
 S.tabSet=t=>{S.tab=t;for(const x of $('tabs').children)x.setAttribute('aria-selected',x.dataset.t===t);for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==t};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)S.tabSet(b.dataset.t)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tabSet(b.dataset.t);if(S.c)load()}};
 $('prList').onclick=async e=>{const x=e.target.closest('[data-x]');if(x){const d=$('prList').querySelector('[data-d="'+CSS.escape(x.dataset.x)+'"]');if(d)d.hidden=!d.hidden;return}
  const b=e.target.closest('.day');if(!b||b.disabled)return;const id=b.dataset.id,day=b.dataset.day;
  const prev=S.done,nd={...S.done},l=dl(id).filter(v=>v!==day);if(l.length===dl(id).length)l.push(day);l.sort();nd[id]=l;
@@ -378,19 +383,20 @@ $('fPr').oninput=e=>{const t=e.target;if(t.dataset.pi!==undefined)S.edit[+t.data
 $('fPr').onclick=e=>{const b=e.target.closest('[data-rp]');if(b){S.edit.splice(+b.dataset.rp,1);drawPr()}};
 $('addPr').onclick=()=>{S.edit.push({id:rid(10),title:'',desc:''});drawPr();$('fPr').lastElementChild.querySelector('input').focus()};
 $('savePlan').onclick=async()=>{const p={name:$('fName').value.trim(),first:$('fFirst').value,next:$('fNext').value,request:$('fReq').value.trim(),finalQ:$('fFinal').value.trim(),finalOpen:$('fOpen').checked,practices:S.edit.filter(x=>x.title.trim()).map(x=>({id:x.id,title:x.title.trim(),desc:(x.desc||'').trim()}))};if(await put('plan',p)){S.plan=p;render();toast('Збережено')}};
-$('addS').onclick=async()=>{const date=$('sDate').value,summary=$('sSum').value.trim();if(!date||!summary){toast('Додай дату і вижимку');return}const id=rid(12);if(await put('sessions/'+id,{date,summary})){$('sDate').value='';$('sSum').value='';await load();toast('Сесію додано')}};
-$('sList').onclick=async e=>{const b=e.target.closest('[data-ds]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}try{await api({a:'del',c:S.c,path:'sessions/'+b.dataset.ds,...auth()});await load()}catch(err){toast('Не вийшло')}};
-$('chCode').onclick=async()=>{const code=$('newCode').value.trim();if(code.length<6){toast('Код щонайменше 6 символів');return}
+$('addS').onclick=async()=>{const date=$('sDate').value,summary=$('sSum').value.trim();if(!date||!summary){toast('Додай дату і вижимку');return}if($('addS').disabled)return;$('addS').disabled=true;const id=rid(12);if(await put('sessions/'+id,{date,summary})){$('sDate').value='';$('sSum').value='';await load();toast('Сесію додано')}$('addS').disabled=false};
+$('meSess').onclick=e=>$('sList').onclick(e);
+$('sList').onclick=async e=>{const b=e.target.closest('[data-ds]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}try{await api({a:'del',c:S.c,path:'sessions/'+b.dataset.ds,...auth()});await load();toast('Сесію видалено')}catch(err){toast('Не вийшло')}};
+$('chCode').onclick=async()=>{const code=$('newCode').value.trim();if(code.length<6){toast('Пароль щонайменше 6 символів');return}
  try{const x=S.list.find(y=>y.c===S.c);const salt=rid(16),k=await derive(code,salt);const dkB=ub64(x.dk);
-  await api({a:'put',c:S.c,path:'meta',blob:{salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:S.meta.wrapA},ctok:k.tok,at:S.admin.tok});$('newCode').value='';toast('Код змінено. Скажи їй новий')}catch(e){toast('Не вдалося змінити')}};
+  await api({a:'put',c:S.c,path:'meta',blob:{salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:S.meta.wrapA},ctok:k.tok,at:S.admin.tok});$('newCode').value='';toast('Пароль змінено. Скажи їй новий')}catch(e){toast('Не вдалося змінити')}};
 $('mcOpen').onclick=()=>{$('mcBox').hidden=!$('mcBox').hidden};
-$('mcSave').onclick=async()=>{const a=$('mc1').value.trim();if(a.length<6){toast('Код щонайменше 6 символів');return}if(a!==$('mc2').value.trim()){toast('Коди не збігаються');return}
+$('mcSave').onclick=async()=>{const a=$('mc1').value.trim();if(a.length<6){toast('Пароль щонайменше 6 символів');return}if(a!==$('mc2').value.trim()){toast('Паролі не збігаються');return}
  $('mcSave').disabled=true;
  try{const salt=rid(16),k=await derive(a,salt);const wrapC=await encB(ub64(S.dkRaw),await aes(k.raw));
   await api({a:'rekey',c:S.c,ct:S.ct,ctok:k.tok,salt,wrapC});S.ct=k.tok;
   if(ls.get('atea-c-'+S.c))ls.set('atea-c-'+S.c,{dk:S.dkRaw,ct:k.tok});
-  $('mc1').value='';$('mc2').value='';$('mcBox').hidden=true;toast('Код змінено 🤍')}
- catch(e){toast('Не вдалося змінити код')}finally{$('mcSave').disabled=false}};
+  $('mc1').value='';$('mc2').value='';$('mcBox').hidden=true;toast('Пароль змінено 🤍')}
+ catch(e){toast('Не вдалося змінити пароль')}finally{$('mcSave').disabled=false}};
 let svT;const autoSave=()=>{clearTimeout(svT);sync('зберігаю…');svT=setTimeout(()=>$('savePlan').click(),900)};
 for(const id of ['fName','fFirst','fNext','fReq','fFinal']){$(id).addEventListener('input',autoSave);$(id).addEventListener('change',autoSave)}
 $('fOpen').addEventListener('change',autoSave);$('fPr').addEventListener('input',autoSave);$('fPr').addEventListener('click',e=>{if(e.target.closest('[data-rp]'))autoSave()});
