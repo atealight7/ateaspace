@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fdf8ef">
-<title>Твій простір · Atea Space</title>
+<title>Ваш простір · Atea Space</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -93,8 +93,8 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
 <symbol id="sun" viewBox="-100 -100 200 200"><g stroke="#f0ab0d" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M0-96V-70M0 70V96M-96 0H-70M70 0H96M-68-68l18 18M50 50l18 18M-68 68l18-18M50-50l18-18M-37-89l9 23M28 66l9 23M-89-37l23 9M66 28l23 9M-89 37l23-9M66-28l23-9M-37 89l9-23M28-66l9-23"/></g><circle r="56" fill="url(#sg)"/></symbol></defs></svg>
 
 <div id="lock" class="lock"><img class="sun" src="sun.webp" alt=""><div class="box">
- <div class="k kb" id="lockK">ATEA · твій простір</div>
- <h1 id="lockH">Тут тільки <em>твоє</em></h1>
+ <div class="k kb" id="lockK">ATEA · ваш простір</div>
+ <h1 id="lockH">Тут тільки <em>ваше</em></h1>
  <p id="lockText">Відкриваю…</p>
  <form id="lockForm" hidden>
   <input id="code" type="password" autocomplete="off" aria-label="Пароль" placeholder="Пароль">
@@ -120,7 +120,7 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
 
 <div id="app" class="wrap" hidden>
  <div class="top">
-  <div><div class="k kb">ATEA · твій простір</div><h1 id="hello">Привіт</h1></div>
+  <div><div class="k kb">ATEA · ваш простір</div><h1 id="hello">Вітаю</h1></div>
   <div><button class="ico" id="back" hidden>← Клієнтки</button><button class="ico" data-out id="outC">Закрити 🔒</button><div class="sync" id="sync"></div></div>
  </div>
  <div class="card" id="adminNote" hidden style="background:#fff8e6;font-size:13px;color:#5a3a12"></div>
@@ -132,30 +132,30 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
   <button role="tab" data-t="me" aria-selected="false" hidden id="meTab">Для мене</button>
  </div>
  <div data-p="pr">
-  <h2>Твої <em>практики</em></h2>
+  <h2>Ваші <em>практики</em></h2>
   <div class="wk"><button class="ico" id="wkPrev" type="button" aria-label="Попередній тиждень">‹</button><div><div class="k" id="wkT"></div><div class="note" id="progT" style="margin:2px 0 0"></div></div><button class="ico" id="wkNext" type="button" aria-label="Наступний тиждень">›</button></div><div class="prog"><i id="progB" style="width:0"></i></div>
   <div class="note" id="tryNote" hidden>Це пробний режим: став галочки, щоб побачити, як це виглядатиме в неї. Нічого не зберігається.</div>
   <div id="prList"></div>
  </div>
  <div data-p="jr" hidden>
   <div class="soft">
-   <h3>Як ти сьогодні?</h3>
+   <h3>Як ви сьогодні?</h3>
    <div class="chips" id="moods"></div>
-   <textarea id="jText" placeholder="Що відчуваєш? Що змінилось, що помітила за собою?"></textarea>
+   <textarea id="jText" placeholder="Що відчуваєте? Що змінилось, що помітили за собою?"></textarea>
    <button class="btn" id="jSave" type="button">Зберегти ✓</button>
   </div>
-  <h2>Твої <em>записи</em></h2>
+  <h2>Ваші <em>записи</em></h2>
   <div id="jList"></div>
   <div class="soft" style="margin-top:22px">
    <h3>Зворотний <em>зв'язок</em></h3>
-   <p class="note">За бажанням. Якщо тобі є чим поділитись або хочеш залишити відгук про мою роботу, я буду вдячна, якщо ти залишиш його тут 🤍</p>
-   <textarea id="fbText" placeholder="Твої слова"></textarea>
+   <p class="note">За бажанням. Якщо вам є чим поділитись або хочете залишити відгук про мою роботу, я буду вдячна, якщо ви залишите його тут 🤍</p>
+   <textarea id="fbText" placeholder="Ваші слова"></textarea>
    <button class="btn" id="fbSave" type="button">Надіслати</button>
   </div>
   <div id="fbList"></div>
  </div>
  <div data-p="way" hidden>
-  <h2>З чим ти <em>прийшла</em></h2>
+  <h2>З чим ви <em>прийшли</em></h2>
   <div class="soft start" id="req"></div>
   <h2>Наші <em>зустрічі</em></h2>
   <div class="tl" id="sList"></div>
@@ -200,9 +200,9 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
   <button class="del" id="mcOpen" type="button" style="font-size:13px">Змінити мій пароль</button>
   <div class="soft" id="mcBox" hidden style="text-align:left"><h3>Мій <em>пароль</em></h3>
    <input id="mc1" type="password" autocomplete="new-password" placeholder="Новий пароль, від 6 символів" style="margin-top:10px">
-   <input id="mc2" type="password" autocomplete="new-password" placeholder="Повтори" style="margin-top:8px">
+   <input id="mc2" type="password" autocomplete="new-password" placeholder="Повторіть" style="margin-top:8px">
    <button class="btn" id="mcSave" type="button">Зберегти пароль</button>
-   <div class="note">Запам'ятай його: старий пароль більше не відкриє сторінку.</div>
+   <div class="note">Запам'ятайте його: старий пароль більше не відкриє сторінку.</div>
   </div>
  </div>
  <div class="foot">Поверни себе собі<br><span class="k">З любов'ю, ATEA</span></div>
@@ -254,7 +254,7 @@ async function unwrap(w,kekRaw){try{return b64(await decB(w,await aes(kekRaw)))}
 
 async function api(r){const res=await fetch(API,{method:'POST',body:JSON.stringify(r)});const j=await res.json();if(j.error)throw new Error(j.error);return j}
 const auth=()=>S.admin?{at:S.admin.tok}:{ct:S.ct};
-async function put(path,obj){sync('Зберігаю…');try{await api({a:'put',c:S.c,path,blob:await enc(obj),...auth()});sync('Збережено ✓');return true}catch(e){sync('Не збереглось');toast(e.message==='denied'?'Немає доступу. Відкрий сторінку ще раз':'Не збереглось. Перевір інтернет і спробуй ще раз');return false}}
+async function put(path,obj){sync('Зберігаю…');try{await api({a:'put',c:S.c,path,blob:await enc(obj),...auth()});sync('Збережено ✓');return true}catch(e){sync('Не збереглось');toast(e.message==='denied'?'Немає доступу. Відкрийте сторінку ще раз':'Не збереглось. Перевірте інтернет і спробуйте ще раз');return false}}
 
 /* ---- вхід ---- */
 const params=new URLSearchParams(location.search);const CID=params.get('c');
@@ -267,7 +267,7 @@ async function start(){
  try{
   if(CID){
    const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dkRaw=saved.dk;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
-   mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій пароль, щоб відкрити сторінку.','Увійти');
+   mode='client';lockUI('Тут тільки <em>ваше</em>','Введіть свій пароль, щоб відкрити сторінку.','Увійти');
   }else if(await isM()){
    $('lockK').textContent='ATEA · кабінет';
    const info=await api({a:'info'});S.asalt=info.asalt;
@@ -275,7 +275,7 @@ async function start(){
    if(!info.init){mode='init';lockUI('Твій <em>кабінет</em>','Придумай свій пароль (від 8 символів). Ним відкриваються сторінки всіх клієнток. Збережи його надійно: без нього записи не відновити.','Створити',true)}
    else{mode='admin';lockUI('Твій <em>кабінет</em>','Введи свій пароль.','Увійти')}
   }else{$('lockH').innerHTML='Тут <em>особистий</em> простір';$('lockText').textContent='Цю сторінку відкривають тільки за особистим посиланням від ATEA.'}
- }catch(e){$('lockText').textContent='Не вдалося відкрити. Перевір інтернет і онови сторінку.'}
+ }catch(e){$('lockText').textContent='Не вдалося відкрити. Перевірте інтернет і оновіть сторінку.'}
 }
 $('lockForm').addEventListener('submit',async e=>{
  e.preventDefault();const code=$('code').value.trim();const m=$('lockMsg');m.textContent='';
@@ -283,9 +283,9 @@ $('lockForm').addEventListener('submit',async e=>{
  $('lockBtn').disabled=true;
  try{
   if(mode==='client'){
-   const{docs}=await api({a:'get',c:CID});if(!docs.meta){m.textContent='Сторінку не знайдено. Перевір посилання';return}
+   const{docs}=await api({a:'get',c:CID});if(!docs.meta){m.textContent='Сторінку не знайдено. Перевірте посилання';return}
    const k=await derive(code,docs.meta.salt);const dk=await unwrap(docs.meta.wrapC,k.raw);
-   if(!dk){m.textContent='Пароль не підходить. Спробуй ще раз';return}
+   if(!dk){m.textContent='Пароль не підходить. Спробуйте ще раз';return}
    S.c=CID;S.dkRaw=dk;S.dk=await aes(dk);S.ct=k.tok;if($('remember').checked)ls.set('atea-c-'+CID,{dk,ct:k.tok});
    openClient(docs);
   }else{
@@ -297,7 +297,7 @@ $('lockForm').addEventListener('submit',async e=>{
    if($('remember').checked)ls.set('atea-admin',k);
    showList(true);
   }
- }catch(err){m.textContent='Не вдалося. Перевір інтернет і спробуй ще раз'}
+ }catch(err){m.textContent='Не вдалося. Перевірте інтернет і спробуйте ще раз'}
  finally{$('lockBtn').disabled=false}
 });
 for(const b of document.querySelectorAll('[data-out]'))b.onclick=()=>{if(S.admin)ls.del('atea-admin');else ls.del('atea-c-'+S.c);location.reload()};
@@ -343,7 +343,7 @@ async function openClient(docs){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.c&&!$('app').hidden)load()});
 
 function render(){
- const P=S.plan;$('hello').innerHTML=P.name?'Привіт, <em>'+esc(P.name)+'</em>':'Привіт 🤍';
+ const P=S.plan;$('hello').innerHTML=P.name?'Вітаю, <em>'+esc(P.name)+'</em>':'Вітаю 🤍';
  const na=nextAt(P),nd=na&&na.d;let h='<img class="sun" src="sun.webp" alt=""><div class="k" style="position:relative">Наша наступна зустріч</div>';
  if(nd){const days=Math.round((new Date(nd.getFullYear(),nd.getMonth(),nd.getDate())-new Date(new Date().toDateString()))/864e5);
   const c=days<0?'Вже відбулась':days===0?'Сьогодні ✨':days===1?'Завтра':'Через '+days+' '+(days%10===1&&days%100!==11?'день':[2,3,4].includes(days%10)&&![12,13,14].includes(days%100)?'дні':'днів');
@@ -365,11 +365,11 @@ function render(){
  $('prList').innerHTML=pr.length?pr.map(p=>{const l=dl(p.id);const wkN=ds.filter(x=>l.includes(x)).length;
   return '<div class="card"><div class="pt" data-x="'+esc(p.id)+'">'+esc(p.title)+(p.desc?' <span class="note">· як робити</span>':'')+'</div>'+(p.desc?'<div class="pd" hidden data-d="'+esc(p.id)+'">'+linkify(p.desc)+'</div>':'')
   +'<div class="days">'+days.map((d,i)=>{const x=ds[i],on=l.includes(x);return '<button class="day'+(on?' on':'')+(x===tday?' td':'')+'" data-id="'+esc(p.id)+'" data-day="'+x+'"'+(x>tday?' disabled':'')+' aria-label="'+DN[i]+' '+d.getDate()+'"><span>'+DN[i]+'</span><i>'+(on?'✓':d.getDate())+'</i></button>'}).join('')+'</div>'
-  +'<div class="streak"><span>Цього тижня: '+wkN+' з 7</span><span>Усього: '+l.length+' '+plural(l.length,'день','дні','днів')+' ✨</span></div></div>'}).join(''):'<div class="empty">Тут з\'являться твої практики після нашої зустрічі</div>';
+  +'<div class="streak"><span>Цього тижня: '+wkN+' з 7</span><span>Усього: '+l.length+' '+plural(l.length,'день','дні','днів')+' ✨</span></div></div>'}).join(''):'<div class="empty">Тут з\'являться ваші практики після нашої зустрічі</div>';
  $('moods').innerHTML=MOODS.map((m,i)=>'<button class="chip" data-m="'+(i+1)+'" aria-pressed="'+(S.mood===i+1)+'">'+m[0]+'</button>').join('');
  $('fbList').innerHTML=(S.fb||[]).map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span></div><p>'+esc(n.text||'')+'</p>'+(S.admin?'':'<button class="del" data-fdel="'+esc(n.id)+'">Видалити</button>')+'</div>').join('');
- $('jList').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(/^https?:\/\//i.test(n.link||'')?'<a class="nlink" href="'+esc(n.link)+'" target="_blank" rel="noopener">▶ Відкрити відео</a>':'')+(S.admin?'':'<div class="acts"><button class="del" data-en="'+esc(n.id)+'">Редагувати</button><button class="del" data-del="'+esc(n.id)+'">Видалити</button></div>')+'</div>').join(''):'<div class="empty">Твій перший запис з\'явиться тут. Можна одним словом 🤍</div>';
- $('req').textContent=P.request||'Тут буде те, з чим ти прийшла на першу зустріч.';
+ $('jList').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(/^https?:\/\//i.test(n.link||'')?'<a class="nlink" href="'+esc(n.link)+'" target="_blank" rel="noopener">▶ Відкрити відео</a>':'')+(S.admin?'':'<div class="acts"><button class="del" data-en="'+esc(n.id)+'">Редагувати</button><button class="del" data-del="'+esc(n.id)+'">Видалити</button></div>')+'</div>').join(''):'<div class="empty">Ваш перший запис з\'явиться тут. Можна одним словом 🤍</div>';
+ $('req').textContent=P.request||'Тут буде те, з чим ви прийшли на першу зустріч.';
  $('firstT').textContent=P.first?'Ми почали '+fD(P.first,{day:'numeric',month:'long',year:'numeric'})+' 🤍':'';
  $('sList').innerHTML=S.sess.length?S.sess.map(s=>'<div class="card"><div class="k">'+esc(fD(s.date,{day:'numeric',month:'long',year:'numeric'}))+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+linkify(s.summary||'')+'</p>'+(/^https?:\/\//i.test(s.rec||'')?'<a class="nlink" href="'+esc(s.rec)+'" target="_blank" rel="noopener">▶ Запис сесії</a>':'')+''+(S.admin?'<div class="acts"><button class="del" data-es="'+esc(s.id)+'">Редагувати</button><button class="del" data-ds="'+esc(s.id)+'">Видалити</button></div>':'')+'</div>').join(''):'<div class="empty">Після кожної зустрічі тут буде коротко, про що ми говорили</div>';
  const fq=(P.finalQ||'').split('\n').map(x=>x.trim()).filter(Boolean);$('finalBox').hidden=!(P.finalOpen&&fq.length);
@@ -401,19 +401,19 @@ $('prList').onclick=async e=>{const x=e.target.closest('[data-x]');if(x){const d
  const prev=S.done,nd={...S.done},l=dl(id).filter(v=>v!==day);if(l.length===dl(id).length)l.push(day);l.sort();nd[id]=l;
  S.done=nd;render();const added=l.includes(day);
  if(S.admin){toast(added?'Так це побачить вона ✨ (не збережено)':'Знято (не збережено)');return}
- if(!(await put('done',nd))){S.done=prev;render()}else if(added)toast('Ти молодець ✨')};
+ if(!(await put('done',nd))){S.done=prev;render()}else if(added)toast('Ви молодець ✨')};
 $('wkPrev').onclick=()=>{S.wk=(S.wk||0)-1;render()};$('wkNext').onclick=()=>{if(S.wk){S.wk++;render()}};
 $('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mood=S.mood===+b.dataset.m?0:+b.dataset.m;render()};
-$('jSave').onclick=async()=>{const text=$('jText').value.trim();if(S.admin){toast('Цей запис для клієнтки');return}if(!text&&!S.mood){toast('Обери, як ти, або напиши кілька слів');return}
+$('jSave').onclick=async()=>{const text=$('jText').value.trim();if(S.admin){toast('Цей запис для клієнтки');return}if(!text&&!S.mood){toast('Оберіть, як ви, або напишіть кілька слів');return}
  $('jSave').disabled=true;const n={at:Date.now(),mood:S.mood,text},id=rid(12);
  if(await put('notes/'+id,n)){S.notes.unshift({id,...n});$('jText').value='';S.mood=0;render();toast('Збережено 🤍')}$('jSave').disabled=false};
 $('jList').onclick=async e=>{
  const en=e.target.closest('[data-en]');if(en){const n=S.notes.find(x=>x.id===en.dataset.en);if(!n)return;const c=en.closest('.card');c.innerHTML='<textarea class="eT" style="min-height:120px">'+esc(n.text||'')+'</textarea><button class="btn" data-sn="'+esc(n.id)+'">Зберегти</button><button class="del" data-cx>Скасувати</button>';c.querySelector('.eT').focus();return}
- const sn=e.target.closest('[data-sn]');if(sn){if(sn.disabled)return;const n=S.notes.find(x=>x.id===sn.dataset.sn);if(!n)return;const text=sn.closest('.card').querySelector('.eT').value.trim();if(!text&&!n.mood){toast('Напиши кілька слів');return}sn.disabled=true;const{id,...doc}=n;doc.text=text;if(await put('notes/'+id,doc)){n.text=text;render();toast('Збережено 🤍')}else sn.disabled=false;return}
+ const sn=e.target.closest('[data-sn]');if(sn){if(sn.disabled)return;const n=S.notes.find(x=>x.id===sn.dataset.sn);if(!n)return;const text=sn.closest('.card').querySelector('.eT').value.trim();if(!text&&!n.mood){toast('Напишіть кілька слів');return}sn.disabled=true;const{id,...doc}=n;doc.text=text;if(await put('notes/'+id,doc)){n.text=text;render();toast('Збережено 🤍')}else sn.disabled=false;return}
  if(e.target.closest('[data-cx]')){render();return}
  const b=e.target.closest('[data-del]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}
  try{await api({a:'del',c:S.c,path:'notes/'+b.dataset.del,...auth()});S.notes=S.notes.filter(n=>n.id!==b.dataset.del);render();toast('Видалено')}catch(err){toast('Не вийшло видалити')}};
-$('finalSave').onclick=async()=>{if(S.admin){toast('Відповідає клієнтка');return}const n=(S.plan.finalQ||'').split('\n').filter(x=>x.trim()).length;const answers=[...Array(n)].map((_,i)=>($('fq'+i)?.value||'').trim());if(await put('final',{answers})){S.final={answers};toast('Дякую, що поділилась 🤍')}};
+$('finalSave').onclick=async()=>{if(S.admin){toast('Відповідає клієнтка');return}const n=(S.plan.finalQ||'').split('\n').filter(x=>x.trim()).length;const answers=[...Array(n)].map((_,i)=>($('fq'+i)?.value||'').trim());if(await put('final',{answers})){S.final={answers};toast('Дякую, що поділились 🤍')}};
 $('fPr').oninput=e=>{const t=e.target;if(t.dataset.pi!==undefined)S.edit[+t.dataset.pi][t.dataset.f]=t.value};
 $('fPr').onclick=e=>{const b=e.target.closest('[data-rp]');if(b){S.edit.splice(+b.dataset.rp,1);drawPr()}};
 $('addPr').onclick=()=>{S.edit.push({id:rid(10),title:'',desc:''});drawPr();$('fPr').lastElementChild.querySelector('input').focus()};
@@ -441,7 +441,7 @@ for(const id of ['fName','fTag','fFirst','fNext','fTz','fReq','fFinal']){$(id).a
 $('fOpen').addEventListener('change',autoSave);$('fPr').addEventListener('input',autoSave);$('fPr').addEventListener('click',e=>{if(e.target.closest('[data-rp]'))autoSave()});
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}};
 $('copyLink').onclick=()=>copy($('link').value);
-$('fbSave').onclick=async()=>{if(S.admin){toast('Це пише клієнтка');return}const text=$('fbText').value.trim();if(!text){toast('Напиши кілька слів');return}if($('fbSave').disabled)return;$('fbSave').disabled=true;const n={at:Date.now(),kind:'fb',text},id=rid(12);if(await put('notes/'+id,n)){S.fb=[{id,...n},...(S.fb||[])];$('fbText').value='';render();toast('Дякую 🤍')}$('fbSave').disabled=false};
+$('fbSave').onclick=async()=>{if(S.admin){toast('Це пише клієнтка');return}const text=$('fbText').value.trim();if(!text){toast('Напишіть кілька слів');return}if($('fbSave').disabled)return;$('fbSave').disabled=true;const n={at:Date.now(),kind:'fb',text},id=rid(12);if(await put('notes/'+id,n)){S.fb=[{id,...n},...(S.fb||[])];$('fbText').value='';render();toast('Дякую 🤍')}$('fbSave').disabled=false};
 $('fbList').onclick=async e=>{const b=e.target.closest('[data-fdel]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}try{await api({a:'del',c:S.c,path:'notes/'+b.dataset.fdel,...auth()});S.fb=S.fb.filter(n=>n.id!==b.dataset.fdel);render();toast('Видалено')}catch(err){toast('Не вийшло видалити')}};
 $('copyAll').onclick=()=>{const P=S.plan;const pr=P.practices||[];const fq=(P.finalQ||'').split('\n').filter(x=>x.trim());
  copy(['Клієнтка: '+(P.name||''),'Перша сесія: '+(P.first||''),'Запит: '+(P.request||''),'','Практики:',...pr.map(p=>p.title+': '+dl(p.id).length+' дн. ('+dl(p.id).join(', ')+')'),'','Сесії:',...S.sess.slice().reverse().map(s=>s.date+': '+s.summary),'','Щоденник клієнтки:',...S.notes.slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+(MOODS[n.mood-1]?' ['+MOODS[n.mood-1][0]+']':'')+' '+(n.text||'')),'','Зворотний зв\'язок:',...(S.fb||[]).slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+' '+(n.text||'')),'','Підсумок:',...fq.map((q,i)=>q+' — '+((S.final.answers||[])[i]||''))].join('\n'))};
