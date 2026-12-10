@@ -260,7 +260,7 @@ async function start(){
   if(CID){
    const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dkRaw=saved.dk;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
    mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій пароль, щоб відкрити сторінку.','Увійти');
-  }else if(ls.get('atea-admin')||await isM()){
+  }else if(await isM()){
    $('lockK').textContent='ATEA · кабінет';
    const info=await api({a:'info'});S.asalt=info.asalt;
    const saved=ls.get('atea-admin');if(saved&&info.init){S.admin=saved;return showList()}
