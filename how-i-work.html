@@ -93,7 +93,7 @@ function u(){btn.classList.toggle('off',!!miss());h.textContent=d;h.classList.re
 f.addEventListener('input',u);f.addEventListener('change',u);u();
 f.addEventListener('submit',function(e){e.preventDefault();var m=miss();if(m){h.textContent=m[0];h.classList.add('err');m[1].focus();return}
 if(btn.disabled)return;btn.disabled=true;h.textContent='';
-var q=new URLSearchParams();q.append('entry.317010607',n.value.trim());q.append('entry.259299177','Так. Приймаю Атею як свого провідника, умови співпраці та оферту (редакція від 08.12.2026). Прочитала політику конфіденційності, даю згоду на обробку даних.');
+var q=new URLSearchParams();q.append('entry.317010607',n.value.trim());q.append('entry.259299177','Так. Приймаю Атею як свого провідника, умови співпраці та оферту. Прочитала політику конфіденційності, даю згоду на обробку даних.');
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSc1FK-n5EDD6LyQHVGGHx9fTXyUJ8r5vlloMeYvC4NhPg4e5Q/formResponse',{method:'POST',mode:'no-cors',body:q}).then(function(){try{sessionStorage.setItem('atea-agreed','1')}catch(e){}location.href='how-i-work-thanks.html'}).catch(function(){btn.disabled=false;h.textContent='Не вдалося надіслати. Перевірте інтернет і натисніть ще раз.';h.classList.add('err')})})})();
 </script><div class="cc" role="dialog" aria-live="polite" aria-label="Згода на cookies" hidden><p>Цей сайт використовує <a href="/privacy">файли cookie</a>.</p><div class="cc-b"><button type="button" class="cc-no">Відхилити</button><button type="button" class="cc-yes">Прийняти</button></div></div><script>(function(){
 var PIX='470132503690454',GA='G-GJPDGCKFFS',KEY='atea-consent',on=false,sent={};
