@@ -335,7 +335,7 @@ function render(){
   const c=days<0?'Вже відбулась':days===0?'Сьогодні ✨':days===1?'Завтра':'Через '+days+' '+(days%10===1&&days%100!==11?'день':[2,3,4].includes(days%10)&&![12,13,14].includes(days%100)?'дні':'днів');
   const zo={timeZone:na.tz,hour:'2-digit',minute:'2-digit'},dO={weekday:'long',day:'numeric',month:'long'},zd=nd.toLocaleDateString('uk-UA',na.tz?{...dO,timeZone:na.tz}:dO);
   let lt='';if(na.tz){const zt=nd.toLocaleTimeString('uk-UA',zo),mt=nd.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}),md=nd.toLocaleDateString('uk-UA',dO);if(mt!==zt||md!==zd)lt='<div class="lt">У тебе це '+esc((md!==zd?md+', ':'')+mt)+'</div>'}
-  h+='<div class="d">'+esc(cap(zd))+'</div>'+(na.tz?'<div class="t">о '+esc(nd.toLocaleTimeString('uk-UA',zo))+' '+esc(TZN[na.tz])+'</div>'+lt:'')+'<span class="c">'+esc(c)+'</span>'}
+  h+='<div class="d">'+esc(cap(zd))+'</div>'+(na.tz?'<div class="t">о '+esc(nd.toLocaleTimeString('uk-UA',zo))+' '+esc(TZN[na.tz])+'</div>':'')+'<span class="c">'+esc(c)+'</span>'}
  else h+='<div class="d" style="font-size:28px">Дата скоро з\'явиться тут</div>';
  if(P.first)h+='<div class="s">Ми разом з '+esc(fD(P.first,{day:'numeric',month:'long',year:'numeric'}))+(S.sess.length?' · зустрічей: '+S.sess.length:'')+'</div>';
  $('next').innerHTML=h;
