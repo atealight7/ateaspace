@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fdf8ef">
+<title>Твій простір · Atea Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#231303;--brown:#7b4b0b;--gold:#dba84f;--honey:#ffc562;--cream:#f8e7c9;--ivory:#fdf8ef;--line:rgba(219,168,79,.38)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--esp);font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:radial-gradient(70% 40% at 85% 0%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,var(--ivory),#fbf1df) fixed}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,9.5vw,44px)}h2{font-size:28px;margin:28px 0 10px}h3{font-size:24px}
+em{color:#a8741f;font-style:italic}
+.k{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+.sun{position:absolute;pointer-events:none;opacity:.5;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}
+.ico{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;color:var(--brown);font:600 12px Manrope;padding:7px 12px;cursor:pointer;min-height:34px;white-space:nowrap}
+.sync{font-size:12px;color:var(--brown);text-align:right;margin-top:6px}
+.next{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;background:radial-gradient(120% 90% at 50% 0%,#fffbd3 0%,#ffe08a 38%,#fbcf61 62%,#f0ab0d 100%);border:1px solid #f0ab0d;box-shadow:0 0 0 4px rgba(251,207,97,.22),0 20px 40px -18px rgba(240,171,13,.7)}
+.next .sun{right:-70px;top:-70px;width:200px;opacity:.35}
+.next .d{position:relative;font-family:"Cormorant Garamond",serif;font-size:clamp(34px,10vw,46px);line-height:1.02;margin:8px 0 2px}
+.next .t{position:relative;font-size:20px;font-weight:800}
+.next .c{position:relative;display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(123,75,11,.25);font-weight:600;font-size:13px}
+.next .s{position:relative;margin-top:12px;font-size:13px;color:#5a3a12}
+.tabs{display:flex;gap:4px;margin:20px 0 4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;border:0;background:none;border-radius:999px;padding:10px 12px;font:800 11px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#fff7e8,#efcd8a);color:var(--esp);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(219,168,79,.6)}
+.card{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.prog{height:8px;border-radius:99px;background:rgba(219,168,79,.2);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--honey),#f0ab0d);border-radius:99px;transition:width .5s}
+.pr{display:flex;gap:12px;align-items:flex-start}
+.chk{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--esp);font-weight:800;margin-top:1px}
+.chk[aria-pressed=true]{background:radial-gradient(circle at 40% 35%,#fffbd3,#fbcf61 60%,#f0ab0d);border-color:#f0ab0d}
+.pt{font-weight:600;cursor:pointer}.pd{margin-top:6px;color:#5a3a12;white-space:pre-wrap}.pm{font-size:12px;color:var(--brown);margin-top:2px}
+.soft{border-radius:22px;padding:18px;margin:14px 0;background:linear-gradient(150deg,#fff8e6,#fdeac0);border:1px solid rgba(219,168,79,.55);box-shadow:0 14px 30px -20px rgba(123,75,11,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid rgba(219,168,79,.7);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 14px;font:600 14px Manrope;color:var(--esp);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:radial-gradient(circle at 50% 30%,#fffbd3,#fbcf61 70%,#f0ab0d);border-color:#f0ab0d}
+textarea,input{width:100%;font:16px/1.5 Manrope,sans-serif;color:var(--esp);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid #f0ab0d;outline-offset:1px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin:14px 0 6px}
+.btn{display:block;width:100%;margin-top:12px;border:1px solid rgba(219,168,79,.7);border-radius:999px;padding:15px;background:linear-gradient(180deg,#fff7e8 0%,#f8e1b3 55%,#efcd8a 100%);color:var(--esp);font:800 13px Manrope;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;min-height:50px;box-shadow:inset 0 1px 0 #fff,0 14px 28px -14px rgba(123,75,11,.5)}
+.btn.lt{background:rgba(255,255,255,.75);box-shadow:none}
+.btn:disabled{opacity:.5}
+.entry .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--brown)}
+.mood{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.entry p{margin:6px 0 0;white-space:pre-wrap}
+.del{background:none;border:0;color:var(--brown);font:600 12px Manrope;cursor:pointer;padding:6px 0 0}
+.tl{border-left:2px solid var(--gold);margin-left:8px;padding-left:16px}
+.tl .card{position:relative}.tl .card::before{content:"";position:absolute;left:-25px;top:18px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fffbd3,#fbcf61);border:2px solid var(--gold)}
+.start{white-space:pre-wrap;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.35}
+.empty{color:var(--brown);font-style:italic;text-align:center;padding:18px 8px}
+.strip{display:flex;gap:4px;align-items:flex-end;height:46px;margin:8px 0}.strip i{flex:1;border-radius:4px 4px 2px 2px;min-width:6px;max-width:22px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat div{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font:500 26px "Cormorant Garamond",serif}.stat span{font-size:11px;color:var(--brown)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.own{margin-top:28px;padding-top:4px;border-top:1px dashed var(--gold)}
+.cl{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cl b{font:500 22px "Cormorant Garamond",serif}.cl small{display:block;color:var(--brown);font-size:12px}
+.lock{position:relative;overflow:hidden;min-height:100vh;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left))}
+.lock .sun{right:-90px;top:-90px;width:300px}
+.lock .box{position:relative;width:100%;max-width:380px;text-align:center}
+.lock h1{margin:10px 0 8px}.lock p{color:#5a3a12;margin:0 0 18px}
+.lock input{text-align:center;font-size:20px;letter-spacing:.2em;margin-top:8px}
+.rem{display:flex!important;gap:8px;justify-content:center;align-items:center;font-size:13px!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;color:#5a3a12!important}
+.rem input{width:20px;height:20px;margin:0}
+.msg{min-height:20px;color:#b03a1e;font-size:13px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--esp);color:var(--honey);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12px;color:var(--brown);margin-top:8px}
+.foot{text-align:center;margin-top:36px;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--brown)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fffbd3"/><stop offset=".6" stop-color="#ffd66b"/><stop offset="1" stop-color="#f0ab0d"/></radialGradient>
+<symbol id="sun" viewBox="-100 -100 200 200"><g stroke="#f0ab0d" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M0-96V-70M0 70V96M-96 0H-70M70 0H96M-68-68l18 18M50 50l18 18M-68 68l18-18M50-50l18-18M-37-89l9 23M28 66l9 23M-89-37l23 9M66 28l23 9M-89 37l23-9M66-28l23-9M-37 89l9-23M28-66l9-23"/></g><circle r="56" fill="url(#sg)"/></symbol></defs></svg>
+
+<div id="lock" class="lock"><svg class="sun"><use href="#sun"/></svg><div class="box">
+ <div class="k" id="lockK">ATEA · твій простір</div>
+ <h1 id="lockH">Тут тільки <em>твоє</em></h1>
+ <p id="lockText">Відкриваю…</p>
+ <form id="lockForm" hidden>
+  <input id="code" type="password" autocomplete="off" aria-label="Код" placeholder="твій код">
+  <input id="code2" type="password" autocomplete="off" aria-label="Повтори" placeholder="повтори" hidden>
+  <label class="rem"><input type="checkbox" id="remember"> Запам'ятати на цьому телефоні</label>
+  <button class="btn" id="lockBtn" type="submit">Увійти</button>
+  <div class="msg" id="lockMsg"></div>
+ </form>
+</div></div>
+
+<div id="list" class="wrap" hidden>
+ <div class="top"><div><div class="k">ATEA · кабінет</div><h1>Мої <em>клієнтки</em></h1></div><button class="ico" data-out>Вийти</button></div>
+ <div id="clients"></div>
+ <div class="soft"><h3>Нова клієнтка</h3>
+  <label for="nName">Ім'я</label><input id="nName">
+  <label for="nCode">Код для неї (від 6 символів)</label><input id="nCode" autocomplete="off">
+  <div class="note">Скажи їй цей код особисто. Ти завжди зможеш його змінити.</div>
+  <button class="btn" id="nAdd" type="button">Створити сторінку</button>
+ </div>
+</div>
+
+<div id="app" class="wrap" hidden>
+ <div class="top">
+  <div><div class="k">ATEA · твій простір</div><h1 id="hello">Привіт</h1></div>
+  <div><button class="ico" id="back" hidden>← Клієнтки</button><button class="ico" data-out id="outC">Закрити 🔒</button><div class="sync" id="sync"></div></div>
+ </div>
+ <section class="next" id="next"></section>
+ <div class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-t="pr" aria-selected="true">Практики</button>
+  <button role="tab" data-t="jr" aria-selected="false">Щоденник</button>
+  <button role="tab" data-t="way" aria-selected="false">Наш шлях</button>
+  <button role="tab" data-t="me" aria-selected="false" hidden id="meTab">Для мене</button>
+ </div>
+ <div data-p="pr">
+  <h2>Твої <em>практики</em></h2>
+  <div class="k" id="progT"></div><div class="prog"><i id="progB" style="width:0"></i></div>
+  <div id="prList"></div>
+ </div>
+ <div data-p="jr" hidden>
+  <div class="soft">
+   <h3>Як ти сьогодні?</h3>
+   <div class="chips" id="moods"></div>
+   <textarea id="jText" placeholder="Що відчуваєш? Що змінилось, що помітила за собою?"></textarea>
+   <button class="btn" id="jSave" type="button">Зберегти ✓</button>
+  </div>
+  <h2>Твої <em>записи</em></h2>
+  <div id="jList"></div>
+ </div>
+ <div data-p="way" hidden>
+  <h2>З чим ти <em>прийшла</em></h2>
+  <div class="soft start" id="req"></div>
+  <h2>Наші <em>зустрічі</em></h2>
+  <div class="tl" id="sList"></div>
+  <div id="finalBox" hidden>
+   <h2>Наш <em>підсумок</em></h2>
+   <div class="soft"><div id="finalQ"></div><button class="btn" id="finalSave" type="button">Зберегти ✓</button></div>
+  </div>
+ </div>
+ <div data-p="me" hidden>
+  <div class="card"><div class="k">Посилання для клієнтки</div><input id="link" readonly style="margin-top:8px;font-size:14px"><button class="btn lt" id="copyLink" type="button">Копіювати посилання</button></div>
+  <h2>Зворотний <em>зв'язок</em></h2>
+  <div class="stat" id="stats"></div>
+  <div class="card"><div class="k">Самопочуття, останні записи</div><div class="strip" id="strip"></div><div class="note" id="stripT"></div></div>
+  <div id="finalAns"></div>
+  <button class="btn lt" id="copyAll" type="button">Копіювати все для підсумку</button>
+  <div class="note">Встав скопійоване Claude, щоб отримати підсумок роботи.</div>
+  <div class="own">
+   <h2>Дані <em>клієнтки</em></h2>
+   <label for="fName">Ім'я</label><input id="fName">
+   <div class="row2"><div><label for="fFirst">Перша сесія</label><input id="fFirst" type="date"></div><div><label for="fNext">Наступна сесія</label><input id="fNext" type="datetime-local"></div></div>
+   <label for="fReq">Базовий запит</label><textarea id="fReq"></textarea>
+   <label>Практики</label><div id="fPr"></div>
+   <button class="btn lt" id="addPr" type="button">+ Додати практику</button>
+   <label for="fFinal">Питання для підсумку (кожне з нового рядка)</label><textarea id="fFinal" placeholder="Поки порожньо, клієнтка цей блок не бачить"></textarea>
+   <label class="rem" style="justify-content:flex-start;margin-top:10px"><input type="checkbox" id="fOpen"> Показати клієнтці блок «Наш підсумок»</label>
+   <button class="btn" id="savePlan" type="button">Зберегти зміни</button>
+   <h2>Додати <em>сесію</em></h2>
+   <label for="sDate">Дата</label><input id="sDate" type="date">
+   <label for="sSum">Коротка вижимка</label><textarea id="sSum" placeholder="Встав вижимку, яку Claude зробить із запису сесії"></textarea>
+   <button class="btn" id="addS" type="button">Додати сесію</button>
+   <h2>Змінити <em>код</em></h2>
+   <input id="newCode" autocomplete="off" placeholder="новий код, від 6 символів">
+   <button class="btn lt" id="chCode" type="button">Змінити код клієнтки</button>
+  </div>
+ </div>
+ <div class="foot">Поверни себе собі<br><span class="k">З любов'ю, ATEA</span></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Посилання на сховище (Google Apps Script). Даних і паролів тут немає. */
+const API='https://script.google.com/macros/s/AKfycbxRDcwpSuMWGwUrNqOVnQkY7KGlAJ0YjeRUFMEFr1glP0fI16lAjAQPOn0RBypQtzc7PA/exec';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOODS=[['Накриває','#6b3a12'],['Важкувато','#9a6526'],['Рівно','#c08a2e'],['Добре','#e0a33a'],['Кайфую','#f0ab0d']];
+const S={admin:null,c:null,dk:null,ct:null,plan:{},edit:[],sess:[],done:{},notes:[],final:{},mood:0,tab:'pr'};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+const sync=t=>{$('sync').textContent=t};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pDate=s=>{if(!s)return null;const[a,b]=String(s).split('T');const[y,m,d]=a.split('-').map(Number);const[h,mi]=(b||'0:0').split(':').map(Number);const r=new Date(y,m-1,d,h||0,mi||0);return isNaN(r)?null:r};
+const fD=(s,o)=>{const d=pDate(s);return d?d.toLocaleDateString('uk-UA',o||{day:'numeric',month:'long'}):''};
+const rid=n=>{const a=crypto.getRandomValues(new Uint8Array(n));return Array.from(a,x=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%56]).join('')};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---- шифрування: код -> PBKDF2 -> ключ + жетон; записи AES-GCM 256 ---- */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(secret,salt){const base=await crypto.subtle.importKey('raw',te.encode(secret),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode(salt),iterations:310000,hash:'SHA-256'},base,512));
+ return{raw:b64(bits.slice(0,32)),tok:b64(bits.slice(32))}}
+const aes=raw=>crypto.subtle.importKey('raw',ub64(raw),'AES-GCM',false,['encrypt','decrypt']);
+async function encB(bytes,key){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}}
+async function decB(d,key){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(d.iv)},key,ub64(d.ct)))}
+const enc=async obj=>encB(te.encode(JSON.stringify(obj)),S.dk);
+async function dec(d,key){if(!d||!d.ct)return null;try{return JSON.parse(td.decode(await decB(d,key||S.dk)))}catch(e){return null}}
+async function unwrap(w,kekRaw){try{return b64(await decB(w,await aes(kekRaw)))}catch(e){return null}}
+
+async function api(r){const res=await fetch(API,{method:'POST',body:JSON.stringify(r)});const j=await res.json();if(j.error)throw new Error(j.error);return j}
+const auth=()=>S.admin?{at:S.admin.tok}:{ct:S.ct};
+async function put(path,obj){sync('зберігаю…');try{await api({a:'put',c:S.c,path,blob:await enc(obj),...auth()});sync('збережено ✓');return true}catch(e){sync('не збереглось');toast(e.message==='denied'?'Немає доступу. Відкрий сторінку ще раз':'Не збереглось. Перевір інтернет і спробуй ще раз');return false}}
+
+/* ---- вхід ---- */
+const params=new URLSearchParams(location.search);const CID=params.get('c');
+let mode='';
+function lockUI(h,text,btn,two){$('lockH').innerHTML=h;$('lockText').textContent=text;$('lockBtn').textContent=btn;$('code2').hidden=!two;$('lockForm').hidden=false;$('code').value='';$('code2').value=''}
+async function start(){
+ if(!/^https:/.test(API)){$('lockText').textContent='Сторінка ще не підключена до сховища.';return}
+ try{
+  if(CID){
+   const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
+   mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій код, щоб відкрити сторінку.','Увійти');
+  }else{
+   $('lockK').textContent='ATEA · кабінет';
+   const info=await api({a:'info'});S.asalt=info.asalt;
+   const saved=ls.get('atea-admin');if(saved&&info.init){S.admin=saved;return showList()}
+   if(!info.init){mode='init';lockUI('Твій <em>кабінет</em>','Придумай свій пароль (від 8 символів). Ним відкриваються сторінки всіх клієнток. Збережи його надійно: без нього записи не відновити.','Створити',true)}
+   else{mode='admin';lockUI('Твій <em>кабінет</em>','Введи свій пароль.','Увійти')}
+  }
+ }catch(e){$('lockText').textContent='Не вдалося відкрити. Перевір інтернет і онови сторінку.'}
+}
+$('lockForm').addEventListener('submit',async e=>{
+ e.preventDefault();const code=$('code').value.trim();const m=$('lockMsg');m.textContent='';
+ if(code.length<6){m.textContent='Щонайменше 6 символів';return}
+ $('lockBtn').disabled=true;
+ try{
+  if(mode==='client'){
+   const{docs}=await api({a:'get',c:CID});if(!docs.meta){m.textContent='Сторінку не знайдено. Перевір посилання';return}
+   const k=await derive(code,docs.meta.salt);const dk=await unwrap(docs.meta.wrapC,k.raw);
+   if(!dk){m.textContent='Код не підходить. Спробуй ще раз';return}
+   S.c=CID;S.dk=await aes(dk);S.ct=k.tok;if($('remember').checked)ls.set('atea-c-'+CID,{dk,ct:k.tok});
+   openClient(docs);
+  }else{
+   if(mode==='init'){if(code.length<8){m.textContent='Для твого пароля щонайменше 8 символів';return}if(code!==$('code2').value.trim()){m.textContent='Паролі не збігаються';return}}
+   const k=await derive(code,S.asalt);
+   if(mode==='init')await api({a:'init',at:k.tok});
+   S.admin=k;
+   try{await loadList()}catch(err){S.admin=null;m.textContent=err.message==='denied'?'Пароль не підходить':'Не вдалося відкрити';return}
+   if($('remember').checked)ls.set('atea-admin',k);
+   showList(true);
+  }
+ }catch(err){m.textContent='Не вдалося. Перевір інтернет і спробуй ще раз'}
+ finally{$('lockBtn').disabled=false}
+});
+for(const b of document.querySelectorAll('[data-out]'))b.onclick=()=>{if(S.admin)ls.del('atea-admin');else ls.del('atea-c-'+S.c);location.reload()};
+
+/* ---- кабінет Марини: список ---- */
+async function loadList(){
+ const{clients}=await api({a:'list',at:S.admin.tok});
+ S.list=(await Promise.all(clients.filter(x=>x.meta).map(async x=>{const dk=await unwrap(x.meta.wrapA,S.admin.raw);if(!dk)return null;const p=await dec(x.plan,await aes(dk))||{};return{c:x.c,dk,p,upd:x.upd}}))).filter(Boolean);
+}
+async function showList(loaded){
+ $('lock').hidden=true;$('app').hidden=true;$('list').hidden=false;
+ if(!loaded){$('clients').innerHTML='<div class="empty">Завантажую…</div>';try{await loadList()}catch(e){ls.del('atea-admin');location.reload();return}}
+ const L=S.list.slice().sort((a,b)=>(a.p.next||'9').localeCompare(b.p.next||'9'));
+ $('clients').innerHTML=L.length?L.map(x=>'<button class="card cl" data-c="'+esc(x.c)+'"><b>'+esc(x.p.name||'Без імені')+'</b><small>'+(x.p.next?'наступна: '+esc(fD(x.p.next,{weekday:'short',day:'numeric',month:'long'})):'дати наступної сесії немає')+(x.upd?' · її останній запис '+esc(new Date(x.upd).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})):'')+'</small></button>').join(''):'<div class="empty">Клієнток ще немає</div>';
+}
+$('clients').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const x=S.list.find(y=>y.c===b.dataset.c);S.c=x.c;S.dk=await aes(x.dk);openClient()};
+$('nAdd').onclick=async()=>{
+ const name=$('nName').value.trim(),code=$('nCode').value.trim();if(!name){toast('Впиши ім\'я');return}if(code.length<6){toast('Код щонайменше 6 символів');return}
+ $('nAdd').disabled=true;
+ try{const c=rid(16),salt=rid(16),k=await derive(code,salt);const dkB=crypto.getRandomValues(new Uint8Array(32));
+  const meta={salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:await encB(dkB,await aes(S.admin.raw))};
+  await api({a:'put',c,path:'meta',blob:meta,ctok:k.tok,at:S.admin.tok});
+  S.c=c;S.dk=await aes(b64(dkB));await put('plan',{name});
+  $('nName').value='';$('nCode').value='';S.list=null;await loadList();openClient();S.tabSet('me');toast('Сторінку створено. Скопіюй посилання для неї');
+ }catch(e){toast('Не вдалося створити')}finally{$('nAdd').disabled=false}
+};
+$('back').onclick=()=>{clearInterval(S.timer);showList()};
+
+/* ---- сторінка клієнтки ---- */
+async function load(docs){
+ try{if(!docs)({docs}=await api({a:'get',c:S.c}));}catch(e){sync('немає зв\'язку');return}
+ S.meta=docs.meta;S.plan=await dec(docs.plan)||{};S.done=await dec(docs.done)||{};S.final=await dec(docs.final)||{};
+ const ent=Object.entries(docs);
+ S.sess=(await Promise.all(ent.filter(([p])=>p.startsWith('sessions/')).map(async([p,d])=>({id:p.slice(9),...(await dec(d)||{})})))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ S.notes=(await Promise.all(ent.filter(([p])=>p.startsWith('notes/')).map(async([p,d])=>({id:p.slice(6),...(await dec(d)||{})})))).filter(n=>n.at).sort((a,b)=>b.at-a.at);
+ sync('');render();
+}
+async function openClient(docs){
+ $('lock').hidden=true;$('list').hidden=true;$('app').hidden=false;$('meTab').hidden=!S.admin;$('back').hidden=!S.admin;$('outC').hidden=!!S.admin;
+ S.tabSet('pr');sync('завантажую…');await load(docs);if(S.admin)fillForm();
+ clearInterval(S.timer);S.timer=setInterval(()=>{if(!document.hidden&&!document.activeElement?.matches?.('textarea,input'))load()},60000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.c&&!$('app').hidden)load()});
+
+function render(){
+ const P=S.plan;$('hello').innerHTML=P.name?'Привіт, <em>'+esc(P.name)+'</em>':'Привіт 🤍';
+ const nd=pDate(P.next);let h='<svg class="sun"><use href="#sun"/></svg><div class="k" style="position:relative">Наша наступна зустріч</div>';
+ if(nd){const days=Math.round((new Date(nd.getFullYear(),nd.getMonth(),nd.getDate())-new Date(new Date().toDateString()))/864e5);
+  const c=days<0?'вже відбулась':days===0?'сьогодні ✨':days===1?'завтра':'через '+days+' '+(days%10===1&&days%100!==11?'день':[2,3,4].includes(days%10)&&![12,13,14].includes(days%100)?'дні':'днів');
+  h+='<div class="d">'+esc(nd.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'}))+'</div>'+(String(P.next).includes('T')?'<div class="t">о '+esc(nd.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))+'</div>':'')+'<span class="c">'+esc(c)+'</span>'}
+ else h+='<div class="d" style="font-size:28px">Дата скоро з\'явиться тут</div>';
+ if(P.first)h+='<div class="s">Ми разом з '+esc(fD(P.first,{day:'numeric',month:'long',year:'numeric'}))+(S.sess.length?' · зустрічей: '+S.sess.length:'')+'</div>';
+ $('next').innerHTML=h;
+ const pr=P.practices||[];const dn=pr.filter(p=>S.done[p.id]).length;
+ $('progT').textContent=pr.length?'Виконано '+dn+' з '+pr.length:'';$('progB').style.width=pr.length?(dn/pr.length*100)+'%':'0';
+ $('prList').innerHTML=pr.length?pr.map(p=>'<div class="card pr"><button class="chk" data-id="'+esc(p.id)+'" aria-pressed="'+!!S.done[p.id]+'" aria-label="Виконано">'+(S.done[p.id]?'✓':'')+'</button><div style="flex:1"><div class="pt" data-x="'+esc(p.id)+'">'+esc(p.title)+'</div>'+(S.done[p.id]?'<div class="pm">виконала '+esc(fD(S.done[p.id]))+'</div>':'')+(p.desc?'<div class="pd" hidden data-d="'+esc(p.id)+'">'+esc(p.desc)+'</div>':'')+'</div></div>').join(''):'<div class="empty">Тут з\'являться твої практики після нашої зустрічі</div>';
+ $('moods').innerHTML=MOODS.map((m,i)=>'<button class="chip" data-m="'+(i+1)+'" aria-pressed="'+(S.mood===i+1)+'">'+m[0]+'</button>').join('');
+ $('jList').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(S.admin?'':'<button class="del" data-del="'+esc(n.id)+'">видалити</button>')+'</div>').join(''):'<div class="empty">Твій перший запис з\'явиться тут. Можна одним словом 🤍</div>';
+ $('req').textContent=P.request||'Тут буде те, з чим ти прийшла на першу зустріч.';
+ $('sList').innerHTML=S.sess.length?S.sess.map(s=>'<div class="card"><div class="k">'+esc(fD(s.date,{day:'numeric',month:'long',year:'numeric'}))+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(s.summary)+'</p>'+(S.admin?'<button class="del" data-ds="'+esc(s.id)+'">видалити</button>':'')+'</div>').join(''):'<div class="empty">Після кожної зустрічі тут буде коротко, про що ми говорили</div>';
+ const fq=(P.finalQ||'').split('\n').map(x=>x.trim()).filter(Boolean);$('finalBox').hidden=!(P.finalOpen&&fq.length);
+ if(!$('finalBox').hidden&&!document.activeElement?.closest?.('#finalQ'))$('finalQ').innerHTML=fq.map((q,i)=>'<label for="fq'+i+'" style="text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;color:var(--esp)">'+esc(q)+'</label><textarea id="fq'+i+'">'+esc((S.final.answers||[])[i]||'')+'</textarea>').join('');
+ if(S.admin)renderMe(fq);
+}
+function renderMe(fq){
+ const pr=S.plan.practices||[];const dn=pr.filter(p=>S.done[p.id]).length;
+ const last=S.notes.length?Math.round((Date.now()-S.notes[0].at)/864e5):null;
+ $('link').value=location.origin+location.pathname+'?c='+S.c;
+ $('stats').innerHTML='<div><b>'+dn+'/'+pr.length+'</b><span>практик</span></div><div><b>'+S.notes.length+'</b><span>записів</span></div><div><b>'+(last===null?'–':last===0?'сьогодні':last+' дн')+'</b><span>останній запис</span></div>';
+ const ms=S.notes.filter(n=>MOODS[n.mood-1]).slice(0,20).reverse();
+ $('strip').innerHTML=ms.map(n=>'<i style="height:'+(n.mood*20)+'%;background:'+MOODS[n.mood-1][1]+'"></i>').join('');
+ $('stripT').textContent=ms.length?'Зліва давніші, справа нові. Вище = легше.':'Записів із самопочуттям ще немає';
+ $('finalAns').innerHTML=(S.final.answers||[]).some(Boolean)?'<div class="card"><div class="k">Підсумок від клієнтки</div>'+fq.map((q,i)=>'<p><b>'+esc(q)+'</b><br>'+esc((S.final.answers||[])[i]||'—')+'</p>').join('')+'</div>':'';
+}
+function fillForm(){const P=S.plan;$('fName').value=P.name||'';$('fFirst').value=P.first||'';$('fNext').value=P.next||'';$('fReq').value=P.request||'';$('fFinal').value=P.finalQ||'';$('fOpen').checked=!!P.finalOpen;S.edit=(P.practices||[]).map(p=>({...p}));drawPr()}
+function drawPr(){$('fPr').innerHTML=S.edit.map((p,i)=>'<div class="card"><input data-pi="'+i+'" data-f="title" placeholder="Назва практики" value="'+esc(p.title)+'"><textarea data-pi="'+i+'" data-f="desc" placeholder="Як робити (необов\'язково)" style="margin-top:8px;min-height:64px">'+esc(p.desc)+'</textarea><button class="del" data-rp="'+i+'">прибрати</button></div>').join('')||'<div class="empty">Практик ще немає</div>'}
+
+/* ---- дії ---- */
+S.tabSet=t=>{S.tab=t;for(const x of $('tabs').children)x.setAttribute('aria-selected',x.dataset.t===t);for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==t};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)S.tabSet(b.dataset.t)};
+$('prList').onclick=async e=>{const x=e.target.closest('[data-x]');if(x){const d=$('prList').querySelector('[data-d="'+CSS.escape(x.dataset.x)+'"]');if(d)d.hidden=!d.hidden;return}
+ const b=e.target.closest('.chk');if(!b)return;if(S.admin){toast('Галочки ставить клієнтка');return}
+ const id=b.dataset.id,prev=S.done,nd={...S.done};if(nd[id])delete nd[id];else nd[id]=today();
+ S.done=nd;render();if(!(await put('done',nd))){S.done=prev;render()}else if(nd[id])toast('Ти молодець ✨')};
+$('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mood=S.mood===+b.dataset.m?0:+b.dataset.m;render()};
+$('jSave').onclick=async()=>{const text=$('jText').value.trim();if(S.admin){toast('Цей запис для клієнтки');return}if(!text&&!S.mood){toast('Обери, як ти, або напиши кілька слів');return}
+ $('jSave').disabled=true;const n={at:Date.now(),mood:S.mood,text},id=rid(12);
+ if(await put('notes/'+id,n)){S.notes.unshift({id,...n});$('jText').value='';S.mood=0;render();toast('Збережено 🤍')}$('jSave').disabled=false};
+$('jList').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}
+ try{await api({a:'del',c:S.c,path:'notes/'+b.dataset.del,...auth()});S.notes=S.notes.filter(n=>n.id!==b.dataset.del);render();toast('Видалено')}catch(err){toast('Не вийшло видалити')}};
+$('finalSave').onclick=async()=>{if(S.admin){toast('Відповідає клієнтка');return}const n=(S.plan.finalQ||'').split('\n').filter(x=>x.trim()).length;const answers=[...Array(n)].map((_,i)=>($('fq'+i)?.value||'').trim());if(await put('final',{answers})){S.final={answers};toast('Дякую, що поділилась 🤍')}};
+$('fPr').oninput=e=>{const t=e.target;if(t.dataset.pi!==undefined)S.edit[+t.dataset.pi][t.dataset.f]=t.value};
+$('fPr').onclick=e=>{const b=e.target.closest('[data-rp]');if(b){S.edit.splice(+b.dataset.rp,1);drawPr()}};
+$('addPr').onclick=()=>{S.edit.push({id:rid(10),title:'',desc:''});drawPr();$('fPr').lastElementChild.querySelector('input').focus()};
+$('savePlan').onclick=async()=>{const p={name:$('fName').value.trim(),first:$('fFirst').value,next:$('fNext').value,request:$('fReq').value.trim(),finalQ:$('fFinal').value.trim(),finalOpen:$('fOpen').checked,practices:S.edit.filter(x=>x.title.trim()).map(x=>({id:x.id,title:x.title.trim(),desc:(x.desc||'').trim()}))};if(await put('plan',p)){S.plan=p;render();toast('Збережено')}};
+$('addS').onclick=async()=>{const date=$('sDate').value,summary=$('sSum').value.trim();if(!date||!summary){toast('Додай дату і вижимку');return}const id=rid(12);if(await put('sessions/'+id,{date,summary})){$('sDate').value='';$('sSum').value='';await load();toast('Сесію додано')}};
+$('sList').onclick=async e=>{const b=e.target.closest('[data-ds]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}try{await api({a:'del',c:S.c,path:'sessions/'+b.dataset.ds,...auth()});await load()}catch(err){toast('Не вийшло')}};
+$('chCode').onclick=async()=>{const code=$('newCode').value.trim();if(code.length<6){toast('Код щонайменше 6 символів');return}
+ try{const x=S.list.find(y=>y.c===S.c);const salt=rid(16),k=await derive(code,salt);const dkB=ub64(x.dk);
+  await api({a:'put',c:S.c,path:'meta',blob:{salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:S.meta.wrapA},ctok:k.tok,at:S.admin.tok});$('newCode').value='';toast('Код змінено. Скажи їй новий')}catch(e){toast('Не вдалося змінити')}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}};
+$('copyLink').onclick=()=>copy($('link').value);
+$('copyAll').onclick=()=>{const P=S.plan;const pr=P.practices||[];const fq=(P.finalQ||'').split('\n').filter(x=>x.trim());
+ copy(['Клієнтка: '+(P.name||''),'Перша сесія: '+(P.first||''),'Запит: '+(P.request||''),'','Практики:',...pr.map(p=>(S.done[p.id]?'[✓ '+S.done[p.id]+'] ':'[ ] ')+p.title),'','Сесії:',...S.sess.slice().reverse().map(s=>s.date+': '+s.summary),'','Щоденник клієнтки:',...S.notes.slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+(MOODS[n.mood-1]?' ['+MOODS[n.mood-1][0]+']':'')+' '+(n.text||'')),'','Підсумок:',...fq.map((q,i)=>q+' — '+((S.final.answers||[])[i]||''))].join('\n'))};
+start();
+}
+</script>
+</body>
+</html>
