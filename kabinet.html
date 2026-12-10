@@ -31,7 +31,7 @@ em{color:#a8741f;font-style:italic}
 .next .c{position:relative;display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(123,75,11,.25);font-weight:600;font-size:13px}
 .next .s{position:relative;margin-top:12px;font-size:13px;color:#5a3a12}
 .tabs{display:flex;gap:4px;margin:20px 0 4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);overflow-x:auto}
-.tabs button{flex:1 0 auto;border:0;background:none;border-radius:999px;padding:10px 12px;font:800 11px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);cursor:pointer;min-height:40px}
+.tabs button{flex:1 0 auto;border:0;background:none;border-radius:999px;padding:10px 7px;font:800 10.5px Manrope;letter-spacing:.05em;text-transform:uppercase;color:var(--brown);cursor:pointer;min-height:40px}
 .tabs button[aria-selected=true]{background:linear-gradient(180deg,#fff7e8,#efcd8a);color:var(--esp);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(219,168,79,.6)}
 .card{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
 .prog{height:8px;border-radius:99px;background:rgba(219,168,79,.2);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--honey),#f0ab0d);border-radius:99px;transition:width .5s}
@@ -76,6 +76,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .note{font-size:12px;color:var(--brown);margin-top:8px}
 .foot{text-align:center;margin-top:36px;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--brown)}
+[data-p=me]{display:flex;flex-direction:column}.own{order:-1;margin-top:0!important;border-top:0!important}.lnk{order:-2}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -113,6 +114,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
   <div><div class="k">ATEA · твій простір</div><h1 id="hello">Привіт</h1></div>
   <div><button class="ico" id="back" hidden>← Клієнтки</button><button class="ico" data-out id="outC">Закрити 🔒</button><div class="sync" id="sync"></div></div>
  </div>
+ <div class="card" id="adminNote" hidden style="background:#fff8e6;font-size:13px;color:#5a3a12"></div>
  <section class="next" id="next"></section>
  <div class="tabs" role="tablist" id="tabs">
   <button role="tab" data-t="pr" aria-selected="true">Практики</button>
@@ -146,7 +148,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
   </div>
  </div>
  <div data-p="me" hidden>
-  <div class="card"><div class="k">Посилання для клієнтки</div><input id="link" readonly style="margin-top:8px;font-size:14px"><button class="btn lt" id="copyLink" type="button">Копіювати посилання</button></div>
+  <div class="card lnk"><div class="k">Посилання для неї (надішли разом із кодом)</div><input id="link" readonly style="margin-top:8px;font-size:14px"><button class="btn lt" id="copyLink" type="button">Копіювати посилання</button></div>
   <h2>Зворотний <em>зв'язок</em></h2>
   <div class="stat" id="stats"></div>
   <div class="card"><div class="k">Самопочуття, останні записи</div><div class="strip" id="strip"></div><div class="note" id="stripT"></div></div>
@@ -154,7 +156,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
   <button class="btn lt" id="copyAll" type="button">Копіювати все для підсумку</button>
   <div class="note">Встав скопійоване Claude, щоб отримати підсумок роботи.</div>
   <div class="own">
-   <h2>Дані <em>клієнтки</em></h2>
+   <h2>Дані <em>клієнтки</em></h2><div class="note">Усе зберігається само, щойно ти щось змінюєш.</div>
    <label for="fName">Ім'я</label><input id="fName">
    <div class="row2"><div><label for="fFirst">Перша сесія</label><input id="fFirst" type="date"></div><div><label for="fNext">Наступна сесія</label><input id="fNext" type="datetime-local"></div></div>
    <label for="fReq">Базовий запит</label><textarea id="fReq"></textarea>
@@ -323,6 +325,7 @@ function render(){
  const fq=(P.finalQ||'').split('\n').map(x=>x.trim()).filter(Boolean);$('finalBox').hidden=!(P.finalOpen&&fq.length);
  if(!$('finalBox').hidden&&!document.activeElement?.closest?.('#finalQ'))$('finalQ').innerHTML=fq.map((q,i)=>'<label for="fq'+i+'" style="text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;color:var(--esp)">'+esc(q)+'</label><textarea id="fq'+i+'">'+esc((S.final.answers||[])[i]||'')+'</textarea>').join('');
  if(S.admin)renderMe(fq);
+ $('adminNote').hidden=!S.admin;if(S.admin)$('adminNote').textContent='Так цю сторінку бачить '+(P.name||'клієнтка')+'. Вкладку «Для мене» бачиш тільки ти.';
 }
 function renderMe(fq){
  const pr=S.plan.practices||[];const dn=pr.filter(p=>S.done[p.id]).length;
@@ -368,6 +371,9 @@ $('mcSave').onclick=async()=>{const a=$('mc1').value.trim();if(a.length<6){toast
   if(ls.get('atea-c-'+S.c))ls.set('atea-c-'+S.c,{dk:S.dkRaw,ct:k.tok});
   $('mc1').value='';$('mc2').value='';$('mcBox').hidden=true;toast('Код змінено 🤍')}
  catch(e){toast('Не вдалося змінити код')}finally{$('mcSave').disabled=false}};
+let svT;const autoSave=()=>{clearTimeout(svT);sync('зберігаю…');svT=setTimeout(()=>$('savePlan').click(),900)};
+for(const id of ['fName','fFirst','fNext','fReq','fFinal']){$(id).addEventListener('input',autoSave);$(id).addEventListener('change',autoSave)}
+$('fOpen').addEventListener('change',autoSave);$('fPr').addEventListener('input',autoSave);$('fPr').addEventListener('click',e=>{if(e.target.closest('[data-rp]'))autoSave()});
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}};
 $('copyLink').onclick=()=>copy($('link').value);
 $('copyAll').onclick=()=>{const P=S.plan;const pr=P.practices||[];const fq=(P.finalQ||'').split('\n').filter(x=>x.trim());
