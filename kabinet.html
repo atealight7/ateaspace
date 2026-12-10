@@ -32,6 +32,7 @@ em{color:#a8741f;font-style:italic}
 .next .d{position:relative;font-family:"Cormorant Garamond",serif;font-size:clamp(34px,10vw,46px);line-height:1.02;margin:8px 0 2px}
 .next .t{position:relative;font-size:20px;font-weight:800}
 .next .c{position:relative;display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(123,75,11,.25);font-weight:600;font-size:13px}
+.next .d .nw{white-space:nowrap}
 .next .lt{position:relative;font-size:13px;color:#5a3a12;margin-top:2px}
 .next .s{position:relative;margin-top:12px;font-size:13px;color:#5a3a12}
 .tabs{display:flex;gap:4px;margin:20px 0 4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);overflow-x:auto}
@@ -217,6 +218,8 @@ const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
 const tzOff=(dt,tz)=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(dt))p[x.type]=x.value;return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-dt.getTime()};
 const nextAt=P=>{const s=String(P.next||'');if(!s)return null;if(!s.includes('T'))return{d:pDate(s)};const tz=TZN[P.tz]?P.tz:'Europe/Kiev';const[a,b]=s.split('T');const[y,m,d]=a.split('-').map(Number);const[h,mi]=b.split(':').map(Number);const w=Date.UTC(y,m-1,d,h||0,mi||0);if(isNaN(w))return null;let t=w;try{for(let i=0;i<3;i++)t=w-tzOff(new Date(t),tz)}catch(e){return{d:pDate(s)}}return{d:new Date(t),tz}};
 const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>'<a class="nlink" href="'+u+'" target="_blank" rel="noopener">Відкрити ↗</a>');
+function fitD(){const d=document.querySelector('#next .d');if(!d||!d.querySelector('.nw'))return;d.style.fontSize='';d.style.whiteSpace='nowrap';const max=parseFloat(getComputedStyle(d).fontSize),need=d.scrollWidth,have=d.clientWidth;let f=max;if(need>have)f=Math.floor(max*have/need*10)/10-.5;if(f<30){d.style.whiteSpace='';d.style.fontSize=''}else d.style.fontSize=f+'px'}
+addEventListener('resize',()=>{clearTimeout(window._fT);window._fT=setTimeout(fitD,150)});document.fonts&&document.fonts.ready.then(()=>fitD());
 const fD=(s,o)=>{const d=pDate(s);return d?d.toLocaleDateString('uk-UA',o||{day:'numeric',month:'long'}):''};
 const rid=n=>{const a=crypto.getRandomValues(new Uint8Array(n));return Array.from(a,x=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%56]).join('')};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -335,10 +338,10 @@ function render(){
   const c=days<0?'Вже відбулась':days===0?'Сьогодні ✨':days===1?'Завтра':'Через '+days+' '+(days%10===1&&days%100!==11?'день':[2,3,4].includes(days%10)&&![12,13,14].includes(days%100)?'дні':'днів');
   const zo={timeZone:na.tz,hour:'2-digit',minute:'2-digit'},dO={weekday:'long',day:'numeric',month:'long'},zd=nd.toLocaleDateString('uk-UA',na.tz?{...dO,timeZone:na.tz}:dO);
   let lt='';if(na.tz){const zt=nd.toLocaleTimeString('uk-UA',zo),mt=nd.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}),md=nd.toLocaleDateString('uk-UA',dO);if(mt!==zt||md!==zd)lt='<div class="lt">У тебе це '+esc((md!==zd?md+', ':'')+mt)+'</div>'}
-  h+='<div class="d">'+esc(cap(zd))+'</div>'+(na.tz?'<div class="t">о '+esc(nd.toLocaleTimeString('uk-UA',zo))+' '+esc(TZN[na.tz])+'</div>':'')+'<span class="c">'+esc(c)+'</span>'}
+  h+='<div class="d">'+(z=>{const i=z.indexOf(', ');return i>0?'<span class="nw">'+esc(z.slice(0,i+1))+'</span> <span class="nw">'+esc(z.slice(i+2))+'</span>':esc(z)})(cap(zd))+'</div>'+(na.tz?'<div class="t">о '+esc(nd.toLocaleTimeString('uk-UA',zo))+' '+esc(TZN[na.tz])+'</div>':'')+'<span class="c">'+esc(c)+'</span>'}
  else h+='<div class="d" style="font-size:28px">Дата скоро з\'явиться тут</div>';
  if(P.first)h+='<div class="s">Ми разом з '+esc(fD(P.first,{day:'numeric',month:'long',year:'numeric'}))+(S.sess.length?' · зустрічей: '+S.sess.length:'')+'</div>';
- $('next').innerHTML=h;
+ $('next').innerHTML=h;fitD();
  const pr=P.practices||[];const t0=new Date();t0.setHours(0,0,0,0);const tday=ymd(t0);
  const mon=new Date(t0);mon.setDate(t0.getDate()-((t0.getDay()+6)%7)+7*(S.wk||0));
  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});const sun=days[6];
