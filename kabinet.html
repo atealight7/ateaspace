@@ -172,6 +172,15 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-tra
    <button class="btn lt" id="chCode" type="button">Змінити код клієнтки</button>
   </div>
  </div>
+ <div id="myCode" hidden style="margin-top:30px;text-align:center">
+  <button class="del" id="mcOpen" type="button" style="font-size:13px">Змінити мій код</button>
+  <div class="soft" id="mcBox" hidden style="text-align:left"><h3>Мій <em>код</em></h3>
+   <input id="mc1" type="password" autocomplete="new-password" placeholder="новий код, від 6 символів" style="margin-top:10px">
+   <input id="mc2" type="password" autocomplete="new-password" placeholder="повтори" style="margin-top:8px">
+   <button class="btn" id="mcSave" type="button">Зберегти код</button>
+   <div class="note">Запам'ятай його: старий код більше не відкриє сторінку.</div>
+  </div>
+ </div>
  <div class="foot">Поверни себе собі<br><span class="k">З любов'ю, ATEA</span></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -219,7 +228,7 @@ async function start(){
  if(!/^https:/.test(API)){$('lockText').textContent='Сторінка ще не підключена до сховища.';return}
  try{
   if(CID){
-   const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
+   const saved=ls.get('atea-c-'+CID);if(saved){S.c=CID;S.dkRaw=saved.dk;S.dk=await aes(saved.dk);S.ct=saved.ct;return openClient()}
    mode='client';lockUI('Тут тільки <em>твоє</em>','Введи свій код, щоб відкрити сторінку.','Увійти');
   }else{
    $('lockK').textContent='ATEA · кабінет';
@@ -239,7 +248,7 @@ $('lockForm').addEventListener('submit',async e=>{
    const{docs}=await api({a:'get',c:CID});if(!docs.meta){m.textContent='Сторінку не знайдено. Перевір посилання';return}
    const k=await derive(code,docs.meta.salt);const dk=await unwrap(docs.meta.wrapC,k.raw);
    if(!dk){m.textContent='Код не підходить. Спробуй ще раз';return}
-   S.c=CID;S.dk=await aes(dk);S.ct=k.tok;if($('remember').checked)ls.set('atea-c-'+CID,{dk,ct:k.tok});
+   S.c=CID;S.dkRaw=dk;S.dk=await aes(dk);S.ct=k.tok;if($('remember').checked)ls.set('atea-c-'+CID,{dk,ct:k.tok});
    openClient(docs);
   }else{
    if(mode==='init'){if(code.length<8){m.textContent='Для твого пароля щонайменше 8 символів';return}if(code!==$('code2').value.trim()){m.textContent='Паролі не збігаються';return}}
@@ -289,7 +298,7 @@ async function load(docs){
  sync('');render();
 }
 async function openClient(docs){
- $('lock').hidden=true;$('list').hidden=true;$('app').hidden=false;$('meTab').hidden=!S.admin;$('back').hidden=!S.admin;$('outC').hidden=!!S.admin;
+ $('lock').hidden=true;$('list').hidden=true;$('app').hidden=false;$('meTab').hidden=!S.admin;$('back').hidden=!S.admin;$('outC').hidden=!!S.admin;$('myCode').hidden=!!S.admin;
  S.tabSet('pr');sync('завантажую…');await load(docs);if(S.admin)fillForm();
  clearInterval(S.timer);S.timer=setInterval(()=>{if(!document.hidden&&!document.activeElement?.matches?.('textarea,input'))load()},60000);
 }
@@ -351,6 +360,14 @@ $('sList').onclick=async e=>{const b=e.target.closest('[data-ds]');if(!b)return;
 $('chCode').onclick=async()=>{const code=$('newCode').value.trim();if(code.length<6){toast('Код щонайменше 6 символів');return}
  try{const x=S.list.find(y=>y.c===S.c);const salt=rid(16),k=await derive(code,salt);const dkB=ub64(x.dk);
   await api({a:'put',c:S.c,path:'meta',blob:{salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:S.meta.wrapA},ctok:k.tok,at:S.admin.tok});$('newCode').value='';toast('Код змінено. Скажи їй новий')}catch(e){toast('Не вдалося змінити')}};
+$('mcOpen').onclick=()=>{$('mcBox').hidden=!$('mcBox').hidden};
+$('mcSave').onclick=async()=>{const a=$('mc1').value.trim();if(a.length<6){toast('Код щонайменше 6 символів');return}if(a!==$('mc2').value.trim()){toast('Коди не збігаються');return}
+ $('mcSave').disabled=true;
+ try{const salt=rid(16),k=await derive(a,salt);const wrapC=await encB(ub64(S.dkRaw),await aes(k.raw));
+  await api({a:'rekey',c:S.c,ct:S.ct,ctok:k.tok,salt,wrapC});S.ct=k.tok;
+  if(ls.get('atea-c-'+S.c))ls.set('atea-c-'+S.c,{dk:S.dkRaw,ct:k.tok});
+  $('mc1').value='';$('mc2').value='';$('mcBox').hidden=true;toast('Код змінено 🤍')}
+ catch(e){toast('Не вдалося змінити код')}finally{$('mcSave').disabled=false}};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}};
 $('copyLink').onclick=()=>copy($('link').value);
 $('copyAll').onclick=()=>{const P=S.plan;const pr=P.practices||[];const fq=(P.finalQ||'').split('\n').filter(x=>x.trim());
