@@ -146,6 +146,13 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
   </div>
   <h2>Твої <em>записи</em></h2>
   <div id="jList"></div>
+  <div class="soft" style="margin-top:22px">
+   <h3>Зворотний <em>зв'язок</em></h3>
+   <p class="note">За бажанням. Якщо тобі є чим поділитись або хочеш залишити відгук про мою роботу, я буду вдячна, якщо ти залишиш його тут 🤍</p>
+   <textarea id="fbText" placeholder="Твої слова"></textarea>
+   <button class="btn" id="fbSave" type="button">Надіслати</button>
+  </div>
+  <div id="fbList"></div>
  </div>
  <div data-p="way" hidden>
   <h2>З чим ти <em>прийшла</em></h2>
@@ -163,7 +170,7 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
   <h2>Зворотний <em>зв'язок</em></h2>
   <div class="stat" id="stats"></div>
   <div class="card"><div class="k">Самопочуття, останні записи</div><div class="strip" id="strip"></div><div class="note" id="stripT"></div></div>
-  <h2>Її <em>записи</em></h2><div id="meNotes"></div><div id="finalAns"></div>
+  <h2>Її <em>записи</em></h2><div id="meNotes"></div><h2>Зворотний <em>зв'язок</em></h2><div id="meFb"></div><div id="finalAns"></div>
   <button class="btn lt" id="copyAll" type="button">Копіювати все для підсумку</button>
   <div class="note">Встав скопійоване Claude, щоб отримати підсумок роботи.</div>
   <div class="own">
@@ -325,7 +332,7 @@ async function load(docs){
  S.meta=docs.meta;S.plan=await dec(docs.plan)||{};S.done=await dec(docs.done)||{};S.final=await dec(docs.final)||{};
  const ent=Object.entries(docs);
  S.sess=(await Promise.all(ent.filter(([p])=>p.startsWith('sessions/')).map(async([p,d])=>({id:p.slice(9),...(await dec(d)||{})})))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- S.notes=(await Promise.all(ent.filter(([p])=>p.startsWith('notes/')).map(async([p,d])=>({id:p.slice(6),...(await dec(d)||{})})))).filter(n=>n.at).sort((a,b)=>b.at-a.at);
+ S.notes=(await Promise.all(ent.filter(([p])=>p.startsWith('notes/')).map(async([p,d])=>({id:p.slice(6),...(await dec(d)||{})})))).filter(n=>n.at).sort((a,b)=>b.at-a.at);S.fb=S.notes.filter(n=>n.kind==='fb');S.notes=S.notes.filter(n=>n.kind!=='fb');
  sync('');render();
 }
 async function openClient(docs){
@@ -360,6 +367,7 @@ function render(){
   +'<div class="days">'+days.map((d,i)=>{const x=ds[i],on=l.includes(x);return '<button class="day'+(on?' on':'')+(x===tday?' td':'')+'" data-id="'+esc(p.id)+'" data-day="'+x+'"'+(x>tday?' disabled':'')+' aria-label="'+DN[i]+' '+d.getDate()+'"><span>'+DN[i]+'</span><i>'+(on?'✓':d.getDate())+'</i></button>'}).join('')+'</div>'
   +'<div class="streak"><span>Цього тижня: '+wkN+' з 7</span><span>Усього: '+l.length+' '+plural(l.length,'день','дні','днів')+' ✨</span></div></div>'}).join(''):'<div class="empty">Тут з\'являться твої практики після нашої зустрічі</div>';
  $('moods').innerHTML=MOODS.map((m,i)=>'<button class="chip" data-m="'+(i+1)+'" aria-pressed="'+(S.mood===i+1)+'">'+m[0]+'</button>').join('');
+ $('fbList').innerHTML=(S.fb||[]).map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span></div><p>'+esc(n.text||'')+'</p>'+(S.admin?'':'<button class="del" data-fdel="'+esc(n.id)+'">Видалити</button>')+'</div>').join('');
  $('jList').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(/^https?:\/\//i.test(n.link||'')?'<a class="nlink" href="'+esc(n.link)+'" target="_blank" rel="noopener">▶ Відкрити відео</a>':'')+(S.admin?'':'<div class="acts"><button class="del" data-en="'+esc(n.id)+'">Редагувати</button><button class="del" data-del="'+esc(n.id)+'">Видалити</button></div>')+'</div>').join(''):'<div class="empty">Твій перший запис з\'явиться тут. Можна одним словом 🤍</div>';
  $('req').textContent=P.request||'Тут буде те, з чим ти прийшла на першу зустріч.';
  $('firstT').textContent=P.first?'Ми почали '+fD(P.first,{day:'numeric',month:'long',year:'numeric'})+' 🤍':'';
@@ -376,6 +384,7 @@ function renderMe(fq){
  $('stats').innerHTML='<div><b>'+dn+'</b><span>Днів практик</span></div><div><b>'+S.notes.length+'</b><span>Записів</span></div><div><b>'+(last===null?'–':last===0?'Сьогодні':last+' дн')+'</b><span>Останній запис</span></div>';
  const ms=S.notes.filter(n=>MOODS[n.mood-1]).slice(0,20).reverse();
  $('strip').innerHTML=ms.map(n=>'<i style="height:'+(n.mood*20)+'%;background:'+MOODS[n.mood-1][1]+'"></i>').join('');
+ $('meFb').innerHTML=(S.fb||[]).length?S.fb.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span></div><p>'+esc(n.text||'')+'</p></div>').join(''):'<div class="empty">Поки відгуків немає</div>';
  $('meNotes').innerHTML=S.notes.length?S.notes.map(n=>'<div class="card entry"><div class="h"><span>'+esc(new Date(n.at).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+'</span>'+(MOODS[n.mood-1]?'<span class="mood" style="background:'+MOODS[n.mood-1][1]+'">'+MOODS[n.mood-1][0]+'</span>':'')+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(/^https?:\/\//i.test(n.link||'')?'<a class="nlink" href="'+esc(n.link)+'" target="_blank" rel="noopener">▶ Відкрити відео</a>':'')+'</div>').join(''):'<div class="empty">Вона ще нічого не написала</div>';
  $('meSess').innerHTML=S.sess.map(s=>'<div class="card"><div class="k">'+esc(fD(s.date,{day:'numeric',month:'long',year:'numeric'}))+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+linkify(s.summary||'')+'</p>'+(/^https?:\/\//i.test(s.rec||'')?'<a class="nlink" href="'+esc(s.rec)+'" target="_blank" rel="noopener">▶ Запис сесії</a>':'')+'<div class="acts"><button class="del" data-es="'+esc(s.id)+'">Редагувати</button><button class="del" data-ds="'+esc(s.id)+'">Видалити сесію</button></div></div>').join('');
  $('stripT').textContent=ms.length?'Зліва давніші, справа нові. Вище = легше.':'Записів із самопочуттям ще немає';
@@ -432,8 +441,10 @@ for(const id of ['fName','fTag','fFirst','fNext','fTz','fReq','fFinal']){$(id).a
 $('fOpen').addEventListener('change',autoSave);$('fPr').addEventListener('input',autoSave);$('fPr').addEventListener('click',e=>{if(e.target.closest('[data-rp]'))autoSave()});
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}};
 $('copyLink').onclick=()=>copy($('link').value);
+$('fbSave').onclick=async()=>{if(S.admin){toast('Це пише клієнтка');return}const text=$('fbText').value.trim();if(!text){toast('Напиши кілька слів');return}if($('fbSave').disabled)return;$('fbSave').disabled=true;const n={at:Date.now(),kind:'fb',text},id=rid(12);if(await put('notes/'+id,n)){S.fb=[{id,...n},...(S.fb||[])];$('fbText').value='';render();toast('Дякую 🤍')}$('fbSave').disabled=false};
+$('fbList').onclick=async e=>{const b=e.target.closest('[data-fdel]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='точно видалити?';return}try{await api({a:'del',c:S.c,path:'notes/'+b.dataset.fdel,...auth()});S.fb=S.fb.filter(n=>n.id!==b.dataset.fdel);render();toast('Видалено')}catch(err){toast('Не вийшло видалити')}};
 $('copyAll').onclick=()=>{const P=S.plan;const pr=P.practices||[];const fq=(P.finalQ||'').split('\n').filter(x=>x.trim());
- copy(['Клієнтка: '+(P.name||''),'Перша сесія: '+(P.first||''),'Запит: '+(P.request||''),'','Практики:',...pr.map(p=>p.title+': '+dl(p.id).length+' дн. ('+dl(p.id).join(', ')+')'),'','Сесії:',...S.sess.slice().reverse().map(s=>s.date+': '+s.summary),'','Щоденник клієнтки:',...S.notes.slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+(MOODS[n.mood-1]?' ['+MOODS[n.mood-1][0]+']':'')+' '+(n.text||'')),'','Підсумок:',...fq.map((q,i)=>q+' — '+((S.final.answers||[])[i]||''))].join('\n'))};
+ copy(['Клієнтка: '+(P.name||''),'Перша сесія: '+(P.first||''),'Запит: '+(P.request||''),'','Практики:',...pr.map(p=>p.title+': '+dl(p.id).length+' дн. ('+dl(p.id).join(', ')+')'),'','Сесії:',...S.sess.slice().reverse().map(s=>s.date+': '+s.summary),'','Щоденник клієнтки:',...S.notes.slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+(MOODS[n.mood-1]?' ['+MOODS[n.mood-1][0]+']':'')+' '+(n.text||'')),'','Зворотний зв\'язок:',...(S.fb||[]).slice().reverse().map(n=>new Date(n.at).toLocaleDateString('uk-UA')+' '+(n.text||'')),'','Підсумок:',...fq.map((q,i)=>q+' — '+((S.final.answers||[])[i]||''))].join('\n'))};
 start();
 }
 </script>
