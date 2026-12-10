@@ -97,7 +97,8 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
  <h1 id="lockH">Тут тільки <em>ваше</em></h1>
  <p id="lockText">Відкриваю…</p>
  <form id="lockForm" hidden>
-  <input id="code" type="password" autocomplete="off" aria-label="Пароль" placeholder="Пароль">
+  <input id="code" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Пароль" placeholder="Пароль">
+  <label class="rem"><input type="checkbox" class="showPw" data-for="code,code2"> Показати пароль</label>
   <input id="code2" type="password" autocomplete="off" aria-label="Повтори" placeholder="Повтори" hidden>
   <label class="rem"><input type="checkbox" id="remember"> Запам'ятати на цьому телефоні</label>
   <button class="btn" id="lockBtn" type="submit">Увійти</button>
@@ -112,7 +113,7 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
   <label for="nName">Ім'я</label><input id="nName">
   <label for="nTag">Позначка для тебе</label><input id="nTag" placeholder="Напр. з Instagram, березень">
   <div class="note">Позначку бачиш тільки ти. Вона бачить лише своє ім'я.</div>
-  <label for="nCode">Пароль для неї (від 6 символів)</label><input id="nCode" autocomplete="off">
+  <label for="nCode">Пароль для неї (від 6 символів)</label><input id="nCode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
   <div class="note">Скажи їй цей пароль особисто. Вона зможе змінити його на свій.</div>
   <button class="btn" id="nAdd" type="button">Створити сторінку</button>
  </div>
@@ -192,15 +193,16 @@ label{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:it
    <button class="btn" id="addS" type="button">Додати сесію</button>
    <div id="meSess"></div>
    <h2>Змінити <em>пароль</em></h2>
-   <input id="newCode" autocomplete="off" placeholder="Новий пароль, від 6 символів">
+   <input id="newCode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Новий пароль, від 6 символів">
    <button class="btn lt" id="chCode" type="button">Змінити пароль клієнтки</button>
   </div>
  </div>
  <div id="myCode" hidden style="margin-top:30px;text-align:center">
   <button class="del" id="mcOpen" type="button" style="font-size:13px">Змінити мій пароль</button>
   <div class="soft" id="mcBox" hidden style="text-align:left"><h3>Мій <em>пароль</em></h3>
-   <input id="mc1" type="password" autocomplete="new-password" placeholder="Новий пароль, від 6 символів" style="margin-top:10px">
-   <input id="mc2" type="password" autocomplete="new-password" placeholder="Повторіть" style="margin-top:8px">
+   <input id="mc1" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Новий пароль, від 6 символів" style="margin-top:10px">
+   <input id="mc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Повторіть" style="margin-top:8px">
+   <label class="rem" style="justify-content:flex-start"><input type="checkbox" class="showPw" data-for="mc1,mc2"> Показати пароль</label>
    <button class="btn" id="mcSave" type="button">Зберегти пароль</button>
    <div class="note">Запам'ятайте його: старий пароль більше не відкриє сторінку.</div>
   </div>
@@ -428,6 +430,7 @@ $('sList').onclick=async e=>{
 $('chCode').onclick=async()=>{const code=$('newCode').value.trim();if(code.length<6){toast('Пароль щонайменше 6 символів');return}
  try{const x=S.list.find(y=>y.c===S.c);const salt=rid(16),k=await derive(code,salt);const dkB=ub64(x.dk);
   await api({a:'put',c:S.c,path:'meta',blob:{salt,wrapC:await encB(dkB,await aes(k.raw)),wrapA:S.meta.wrapA},ctok:k.tok,at:S.admin.tok});$('newCode').value='';toast('Пароль змінено. Скажи їй новий')}catch(e){toast('Не вдалося змінити')}};
+for(const cb of document.querySelectorAll('.showPw'))cb.addEventListener('change',()=>{for(const id of cb.dataset.for.split(','))$(id).type=cb.checked?'text':'password'});
 $('mcOpen').onclick=()=>{$('mcBox').hidden=!$('mcBox').hidden};
 $('mcSave').onclick=async()=>{const a=$('mc1').value.trim();if(a.length<6){toast('Пароль щонайменше 6 символів');return}if(a!==$('mc2').value.trim()){toast('Паролі не збігаються');return}
  $('mcSave').disabled=true;
