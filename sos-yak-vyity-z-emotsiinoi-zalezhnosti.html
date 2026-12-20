@@ -568,17 +568,17 @@ function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 function load(){if(on)return;on=true;
  if(PIX){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX);fbq('track','PageView');}
- (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zc84bzymb9');try{window.clarity('consent')}catch(e){}
+ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zc84bzymb9');try{window.clarity('consent')}catch(e){}try{clarity('set','zviazka','2');clarity('set','storinka','gaid');clarity('set','zviazka_storinka','2-gaid')}catch(e){}
  if(GA){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);}
 }
-function ev(name,params,fbName,fbStd){if(!on)return;try{if(window.gtag)gtag('event',name,params||{});if(window.fbq&&fbName)fbq(fbStd?'track':'trackCustom',fbName,params||{})}catch(e){}}
+function ev(name,params,fbName,fbStd){if(!on)return;try{if(window.gtag)gtag('event',name,params||{});if(window.clarity){clarity('event',name);if(name==='generate_lead')clarity('upgrade','lead')}if(window.fbq&&fbName)fbq(fbStd?'track':'trackCustom',fbName,params||{})}catch(e){}}
 window.ateaTrack=ev;
 var cc=document.querySelector('.cc'),c=get();
 if(c==='yes')load();else if(c!=='no'&&cc)cc.hidden=false;
 if(cc){cc.querySelector('.cc-yes').onclick=function(){set('yes');cc.hidden=true;load()};cc.querySelector('.cc-no').onclick=function(){set('no');cc.hidden=true}}
 [].forEach.call(document.querySelectorAll('a[href*="t.me/ateaspace?text"]'),function(a){a.addEventListener('click',function(){ev('generate_lead',{method:'telegram',position:a.closest('.book-mini')?'after_offer':'after_sessions'},'Lead',true)})});
 [].forEach.call(document.querySelectorAll('a[href="#sos"]'),function(a){a.addEventListener('click',function(){ev('sos_open',{},'SOSOpen')})});
-[].forEach.call(document.querySelectorAll('.done'),function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')==='true')ev('practice_done',{practice:b.getAttribute('data-key')},'PracticeDone')})});
+[].forEach.call(document.querySelectorAll('a[href^="https://ateaspace.com/sos"],a[href^="https://ateaspace.com/yak-vyity"]'),function(a){a.addEventListener('click',function(){ev('pair_guide_click',{to:a.getAttribute('href').split('/').pop()},'PairGuideClick')})});[].forEach.call(document.querySelectorAll('.done'),function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')==='true')ev('practice_done',{practice:b.getAttribute('data-key')},'PracticeDone')})});
 [].forEach.call(document.querySelectorAll('a[href*="instagram.com"]'),function(a){a.addEventListener('click',function(){ev('instagram_click',{},'InstagramClick')})});
 addEventListener('scroll',function(){var d=document.documentElement,p=Math.round(100*scrollY/Math.max(1,d.scrollHeight-innerHeight));[25,50,75,100].forEach(function(t){if(p>=t-1&&!sent[t]){sent[t]=1;ev('read_depth',{percent:t},'GuideRead')}})},{passive:true});
 var rv=document.querySelector('.car');if(rv&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ev('reviews_view',{},'ReviewsView');io.disconnect()}})},{threshold:.4});io.observe(rv)}
